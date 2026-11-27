@@ -19,3 +19,12 @@ rm -- /tmp/dtec-test-media.mp4 public/media/drill-pass.{mp4,webm,vtt} public/med
 Verified 1920px-wide H.264 and VP9, AAC and Opus, muted MP4, and preservation of the existing VTT. Removed the generated outputs after testing.
 
 No changes needed from Claude Code. No open questions for Jose.
+
+## Fixes round 1
+
+Rebased onto `1325045` and moved agent log updates to `codex/agent-log`. Reran the generated-clip commands above and confirmed the muted MP4 and preserved caption stub.
+
+```bash
+bash -n scripts/encode-media.sh
+git diff --exit-code origin/main HEAD -- docs/AGENT_LOG.md
+```
