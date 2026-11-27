@@ -39,7 +39,7 @@ Cool-season = teal, warm-season = yellow.
 
 Logo: white 30-year logo (`src/assets/dtec_30_years_white.png`, made from the training app's
 `dtec_30_years.png`). `site.yearsBadge = 30` everywhere years appear.
-Hero: until Matthew's clip lands, the trustdtec.com hydroseed-truck photo is a flagged stand-in.
+Hero: plain charcoal (no photo) until Matthew's clip lands — Jose removed the trustdtec stand-in photo 11-27.
 
 ## Site map
 | Route | Page | Phase |

@@ -1,13 +1,11 @@
 ---
 // Hero matched to trustdtec.com: full-bleed photo, Arvo 60px white headline with soft shadow,
-// square buttons. Uses the hero video once public/media/hero-hydroseed.mp4 exists; until then the
-// trustdtec.com hydroseed-truck photo stands in (flagged — swap for Matthew's footage).
+// square buttons. Uses the hero video once public/media/hero-hydroseed.mp4 exists (or its poster);
+// until then a plain charcoal background with a subtle stripe.
 import fs from "node:fs";
 import path from "node:path";
-import { Image } from "astro:assets";
 import Rich from "../shared/Rich.astro";
 import Confirm from "../shared/Confirm.astro";
-import tempPhoto from "../../assets/hero-temp-trustdtec.jpg";
 import { hero } from "../../data/home";
 
 const slot = "hero-hydroseed";
@@ -27,7 +25,7 @@ const posterFile = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : und
       ) : posterFile ? (
         <img src={posterFile} alt="" class="h-full w-full object-cover object-[70%_center]" fetchpriority="high" />
       ) : (
-        <Image src={tempPhoto} alt="" widths={[640, 960, 1200]} sizes="100vw" class="h-full w-full object-cover object-[70%_center] grayscale" loading="eager" fetchpriority="high" />
+        <div class="h-full w-full bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.035)_0_18px,transparent_18px_36px)]" />
       )
     }
     <div class="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-charcoal/10"></div>
@@ -36,7 +34,7 @@ const posterFile = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : und
   <div class="wrap py-20 sm:py-28 lg:py-36">
     <p class="eyebrow-dark [text-shadow:0_1px_6px_rgb(0_0_0/0.6)]">
       <Rich text={hero.eyebrow} />
-      {!hasVideo && <Confirm note="Temporary hero photo from trustdtec.com — replace with hero-hydroseed video" />}
+      {!hasVideo && <Confirm note="Hero video not in yet — public/media/hero-hydroseed.mp4" />}
     </p>
     <h1 class="title-display mt-4 max-w-[680px] text-[38px] leading-[1.1] text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.5)] sm:text-[52px] lg:text-[60px]">
       {hero.title.map((line) => <span class="block">{line}</span>)}
