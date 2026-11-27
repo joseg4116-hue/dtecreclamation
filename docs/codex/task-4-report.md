@@ -17,3 +17,13 @@ git diff codex/comparison-table origin/main -- src/pages/dev/comparison-table.as
 ```
 
 No open questions for Jose.
+
+## Fixes round 1
+
+Rebased onto `1325045` and moved agent log updates to `codex/agent-log`. The static build generated the demo with scoped row headers under the updated site theme.
+
+```bash
+npm run build
+grep -q 'scope="row"' dist/dev/comparison-table/index.html
+git diff --exit-code origin/main HEAD -- docs/AGENT_LOG.md
+```
