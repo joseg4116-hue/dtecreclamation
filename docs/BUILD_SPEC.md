@@ -48,6 +48,12 @@ spot-reseeding terms; each certification/affiliation; any color role without a p
 the "Steps 3 & 4" heading. A build-time warning lists every `<Confirm>` left in the code.
 
 ## Media plan
+**Raw media drop (Pedro, Matthew, others):** Google Drive → DTEC Training APP 2026 → DTEC Reclamation Website → `media/`
+(`Videos/`, `Photos/`, `Before & After/`; READ ME FIRST doc has the shot list)
+https://drive.google.com/drive/folders/1py_zlfo56u_MnOeip57y7ICBpbhN3EmV
+Raw files are pulled from there, encoded with `scripts/encode-media.sh`, then committed into `public/media/`.
+Code backups (git bundles): sibling `backup/` folder.
+
 Slots in `public/media/`: `hero-hydroseed.mp4`, `drill-pass.mp4`, `broadcast.mp4`,
 `crimper.mp4`, `hydromulch.mp4`, `pedro-established.mp4` (60–90 s, captioned),
 `what-we-do.mp4` (30–45 s), `before-*.jpg` / `after-*.jpg`. Each video: H.264 MP4 + WebM +
