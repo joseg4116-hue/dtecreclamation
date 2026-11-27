@@ -1,0 +1,125 @@
+---
+interface Props {
+  columns: { key: string; label: string }[];
+  rows: Record<string, string>[];
+  caption?: string;
+}
+
+const { columns, rows, caption } = Astro.props;
+---
+
+<table role="table">
+  {caption && <caption>{caption}</caption>}
+  <thead role="rowgroup">
+    <tr role="row">
+      {columns.map(({ label }) => <th role="columnheader" scope="col">{label}</th>)}
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    {rows.map((row) => (
+      <tr role="row">
+        {columns.map(({ key, label }, index) => index === 0 ? (
+          <th role="rowheader" scope="row">
+            <span class="mobile-label" aria-hidden="true">{label}</span>
+            <span>{row[key]}</span>
+          </th>
+        ) : (
+          <td role="cell">
+            <span class="mobile-label" aria-hidden="true">{label}</span>
+            <span>{row[key]}</span>
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    color: var(--color-text-dark);
+    overflow-wrap: anywhere;
+  }
+
+  caption {
+    padding-bottom: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--color-charcoal);
+    color: var(--color-light-gray);
+  }
+
+  tbody tr {
+    background: var(--color-light-gray);
+  }
+
+  tbody th,
+  tbody td {
+    border: 1px solid var(--color-border);
+  }
+
+  .mobile-label {
+    display: none;
+  }
+
+  @media (width < 768px) {
+    table,
+    caption {
+      display: block;
+    }
+
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    tbody {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    tbody tr {
+      display: grid;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    tbody th,
+    tbody td {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 0.75rem;
+      border: 0;
+    }
+
+    tbody td {
+      border-top: 1px solid var(--color-border);
+    }
+
+    tbody th {
+      background: var(--color-muted);
+    }
+
+    .mobile-label {
+      display: block;
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+  }
+</style>
