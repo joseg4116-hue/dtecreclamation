@@ -4,11 +4,14 @@ Both agents (Claude Code, Codex) update this file when they start or finish a ta
 Jose reads this to see what's happening.
 
 ## In progress
-- [Codex] Fixes round 1 — see `docs/CODEX_FIXES_ROUND_1.md` — requested 2026-11-27
 - [Claude Code] Phase A home page — `main` — built 2026-11-27, **waiting for Jose's review**
-- [Codex] (not started) Tasks 1–4 in `docs/CODEX_PROMPT.md`
 
 ## Done
+- [Codex] Task 1 — media encoding script — codex/media-script — done 2026-11-27, reviewed by Claude Code
+- [Codex] Task 2 — Confirm build check — codex/confirm-check — done 2026-11-27, reviewed by Claude Code
+- [Codex] Task 3 — quote form research — codex/form-research — done 2026-11-27, reviewed by Claude Code
+- [Codex] Task 4 — responsive comparison table — codex/comparison-table — done 2026-11-27, reviewed by Claude Code
+- [Codex] Fixes round 1 — see `docs/CODEX_FIXES_ROUND_1.md` — started 2026-11-27 — done 2026-11-27
 - [Claude Code] Reviewed Codex Tasks 1–4 (2026-11-27): all four pass. Tested encode script with ffmpeg, ran confirm-check on current main (13 flag sites, strict mode fails as intended), spot-checked Formspree pricing, rendered table at 1280/375. Trial merge onto main builds clean. Not merged yet — waiting on Jose.
 - [Claude Code] Removed temporary trustdtec hero photo at Jose's request (2026-11-27)
 - [Claude Code] Restyled home page to match trustdtec.com (header, type, buttons, bands, footer, cert logos). Lighthouse mobile 93–95/100/100/100, desktop 100s. Repo pushed to github.com/joseg4116-hue/dtecreclamation (2026-11-27)
