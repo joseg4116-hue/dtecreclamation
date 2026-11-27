@@ -20,6 +20,8 @@ export const hero = {
     "Transparent, line-item pricing",
   ],
   videoAlt: "Hydroseeder spraying seed and mulch across a slope",
+  // true while public/media/hero-hydroseed.* is Jose's temporary test clip (shows a CONFIRM flag)
+  tempVideo: true,
 };
 
 export const pain = {
