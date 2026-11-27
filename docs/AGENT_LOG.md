@@ -4,7 +4,7 @@ Both agents (Claude Code, Codex) update this file when they start or finish a ta
 Jose reads this to see what's happening.
 
 ## In progress
-- [Claude Code] Quote form: Vercel Function → home-server relay (Gmail) + Vercel Blob — code done + tested locally 2026-11-27; **waiting on Jose: run server install, OK to create Vercel project**
+- [Claude Code] Quote form: Vercel Function → home-server relay (Gmail) + Vercel Blob — code done + tested locally 2026-11-27; **ON HOLD (Jose 11-27): sender must be a trustdtec.com (or site-domain) address first; server install + Vercel project wait until then**
 - [Claude Code] Phase A home page — `main` — built 2026-11-27, **waiting for Jose's review**
 
 ## Done
