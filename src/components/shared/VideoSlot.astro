@@ -27,8 +27,8 @@ const hasVtt = media(`${slot}.vtt`);
       poster={hasPoster ? `/media/${slot}-poster.jpg` : undefined}
       aria-label={label}
     >
-      {hasWebm && <source src={`/media/${slot}.webm`} type="video/webm" />}
       <source src={`/media/${slot}.mp4`} type="video/mp4" />
+      {hasWebm && <source src={`/media/${slot}.webm`} type="video/webm" />}
       {hasVtt && <track kind="captions" src={`/media/${slot}.vtt`} srclang="en" label="English" default />}
     </video>
   ) : (

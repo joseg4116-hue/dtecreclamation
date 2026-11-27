@@ -19,8 +19,8 @@ const posterFile = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : und
     {
       hasVideo ? (
         <video id="hero-video" class="h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster={posterFile}>
-          {has(`${slot}.webm`) && <source src={`/media/${slot}.webm`} type="video/webm" />}
           <source src={`/media/${slot}.mp4`} type="video/mp4" />
+          {has(`${slot}.webm`) && <source src={`/media/${slot}.webm`} type="video/webm" />}
         </video>
       ) : posterFile ? (
         <img src={posterFile} alt="" class="h-full w-full object-cover object-[70%_center]" fetchpriority="high" />
