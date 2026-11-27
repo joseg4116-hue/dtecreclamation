@@ -21,7 +21,7 @@ const input =
   data-error={`${f.error} ${site.phone}.`}
   data-uploading={f.uploading}
 >
-  {!live && <Confirm note="Quote email not live yet — needs Resend + Blob keys on Vercel, then PUBLIC_QUOTE_LIVE=true" />}
+  {!live && <Confirm note="Quote email not live yet — needs the server relay + Vercel env vars, then PUBLIC_QUOTE_LIVE=true" />}
   <!-- honeypot: real people never see this -->
   <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 

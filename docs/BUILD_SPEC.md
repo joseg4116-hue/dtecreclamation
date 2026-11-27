@@ -41,13 +41,18 @@ Logo: white 30-year logo (`src/assets/dtec_30_years_white.png`, made from the tr
 `dtec_30_years.png`). `site.yearsBadge = 30` everywhere years appear.
 Hero: plain charcoal (no photo) until Matthew's clip lands — Jose removed the trustdtec stand-in photo 11-27.
 
-## Quote form (Jose 11-27: use Vercel; send to estimating@ + pedro@trustdtec.com)
+## Quote form (Jose 11-27: Vercel + his home server instead of Resend; to estimating@ + pedro@trustdtec.com)
 Replaces the Formspree recommendation in docs/codex/form-research.md.
-- `src/pages/api/quote.ts` — Vercel Function; validates, honeypot + timing check, emails via Resend.
-- `src/pages/api/plan-upload.ts` — issues a token so the browser uploads the plan sheet straight to
-  Vercel Blob (PDF/PNG/JPG ≤ 25 MB, random unguessable URL); the email carries the link.
-- Env vars: RESEND_API_KEY, QUOTE_FROM, QUOTE_TO, BLOB_READ_WRITE_TOKEN, PUBLIC_QUOTE_LIVE (see .env.example).
-- Sending from @trustdtec.com needs Resend domain verification (DNS records on trustdtec.com).
+- `src/pages/api/quote.ts` — Vercel Function; validates, honeypot + timing check, then POSTs the quote
+  HMAC-signed (timestamp + body, 5-min window) to the home-server relay.
+- `server/dtec-quote/dtec_quote.py` — stdlib relay on marcopierrewhite (user service `dtec-quote`,
+  127.0.0.1:8093, Tailscale Funnel :10000). Verifies signature, logs every quote to
+  ~/dtec-quote/quotes.jsonl (kept even if email fails), emails via the WO checker's Gmail
+  (~/.config/goformz/smtp.env). Install: `ssh -t marcopierrewhite sh ~/dtec-quote/install.sh`.
+- `src/pages/api/plan-upload.ts` — browser uploads the plan sheet straight to Vercel Blob
+  (PDF/PNG/JPG ≤ 25 MB, random unguessable URL); the email carries the link.
+- Vercel env: QUOTE_RELAY_URL, QUOTE_RELAY_SECRET, BLOB_READ_WRITE_TOKEN, PUBLIC_QUOTE_LIVE.
+- Trade-off: if the home server is off, quotes fail (visitor is told to call 303.306.1606).
 
 ## Site map
 | Route | Page | Phase |

@@ -1,13 +1,15 @@
 // POST /api/quote — runs as a Vercel Function (everything else on the site stays static).
-// Receives the quote form as JSON and emails it to the estimating team through Resend.
+// Validates the quote form, then forwards it — signed with HMAC — to the DTEC home server's quote
+// relay (server/dtec-quote/dtec_quote.py, via Tailscale Funnel), which emails the estimating team
+// from the same Gmail account the WO checker uses. No third-party email service needed.
 // Plan sheets don't pass through here: the browser uploads them straight to Vercel Blob
 // (see /api/plan-upload) and sends only the link, so the 4.5 MB function limit never applies.
 //
 // Env (Vercel project settings → Environment Variables):
-//   RESEND_API_KEY  — Resend API key
-//   QUOTE_FROM      — verified sender, e.g. "DTEC Reclamation <quotes@trustdtec.com>"
-//   QUOTE_TO        — comma-separated recipients
+//   QUOTE_RELAY_URL     — e.g. https://marcopierrewhite.<tailnet>.ts.net:10000/quote
+//   QUOTE_RELAY_SECRET  — same value as QUOTE_SECRET in the server's ~/.config/dtec-quote/quote.env
 import type { APIRoute } from "astro";
+import { createHmac } from "node:crypto";
 
 export const prerender = false;
 
@@ -17,17 +19,10 @@ const BLOB_HOST = /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\//;
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
 export const POST: APIRoute = async ({ request }) => {
   const env = import.meta.env;
-  const apiKey = env.RESEND_API_KEY ?? process.env.RESEND_API_KEY;
-  const from = env.QUOTE_FROM ?? process.env.QUOTE_FROM;
-  const to = (env.QUOTE_TO ?? process.env.QUOTE_TO ?? "")
-    .split(",")
-    .map((s: string) => s.trim())
-    .filter(Boolean);
+  const relayUrl = env.QUOTE_RELAY_URL ?? process.env.QUOTE_RELAY_URL;
+  const secret = env.QUOTE_RELAY_SECRET ?? process.env.QUOTE_RELAY_SECRET;
   // JSON from the JS form, or a plain form POST when JavaScript is off (text fields only).
   const isForm = !(request.headers.get("content-type") ?? "").includes("application/json");
   let data: Record<string, unknown>;
@@ -39,7 +34,7 @@ export const POST: APIRoute = async ({ request }) => {
   const done = (status: number, body: Record<string, unknown>) =>
     isForm ? Response.redirect(new URL(`/?quote=${body.ok ? "sent" : "error"}#quote`, request.url), 303) : json(status, body);
 
-  if (!apiKey || !from || to.length === 0) {
+  if (!relayUrl || !secret) {
     return done(503, { ok: false, error: "Quote email is not configured yet." });
   }
 
@@ -55,38 +50,24 @@ export const POST: APIRoute = async ({ request }) => {
 
   const planUrl = typeof data.planUrl === "string" && BLOB_HOST.test(data.planUrl) ? data.planUrl : "";
   const planName = String(data.planName ?? "").slice(0, 200);
-  const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) ? contact : undefined;
+  const body = JSON.stringify({ name, contact, site, planUrl, planName });
+  const ts = String(Date.now());
+  const signature = createHmac("sha256", secret).update(`${ts}.${body}`).digest("hex");
 
-  const rows: [string, string][] = [
-    ["Name", name],
-    ["Email or phone", contact],
-    ["Site / project", site],
-  ];
-  const html = `
-    <h2 style="font-family:Arial,sans-serif;color:#2d2926">New DTEC Reclamation quote request</h2>
-    <table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">
-      ${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#666"><b>${k}</b></td><td style="padding:6px 0">${esc(v)}</td></tr>`).join("")}
-      <tr><td style="padding:6px 12px 6px 0;color:#666"><b>Plan sheet</b></td><td style="padding:6px 0">${
-        planUrl ? `<a href="${esc(planUrl)}">${esc(planName || "Download plan sheet")}</a>` : "None attached"
-      }</td></tr>
-    </table>
-    <p style="font-family:Arial,sans-serif;font-size:12px;color:#999">Sent from the quote form on the DTEC Reclamation website.</p>`;
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n") + `\nPlan sheet: ${planUrl || "none"}`;
-
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from,
-      to,
-      subject: `Quote request: ${site.slice(0, 80)}`,
-      html,
-      text,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch(relayUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-DTEC-Timestamp": ts, "X-DTEC-Signature": signature },
+      body,
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch (err) {
+    console.error("Quote relay unreachable", err);
+    return done(502, { ok: false, error: "Could not send right now." });
+  }
   if (!res.ok) {
-    console.error("Resend error", res.status, await res.text());
+    console.error("Quote relay error", res.status);
     return done(502, { ok: false, error: "Could not send right now." });
   }
   return done(200, { ok: true });
