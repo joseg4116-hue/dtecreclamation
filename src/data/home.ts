@@ -135,6 +135,8 @@ export const quote = {
     contact: "Email or phone",
     site: "Site address or project name",
     upload: "Upload plan sheet (optional)",
+    uploadHint: "PDF or image, up to 25 MB.",
+    uploading: "Uploading your plan sheet…",
     submit: "Get My Quote",
     success: "Thanks — we got it. We'll be in touch soon.",
     error: "Something went wrong. Please call us at",

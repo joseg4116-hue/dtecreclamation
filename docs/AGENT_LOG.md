@@ -4,9 +4,12 @@ Both agents (Claude Code, Codex) update this file when they start or finish a ta
 Jose reads this to see what's happening.
 
 ## In progress
+- [Claude Code] Quote form on Vercel (Function + Resend + Blob) — code done 2026-11-27; **waiting on Vercel project + Resend key + trustdtec.com DNS for sending**
 - [Claude Code] Phase A home page — `main` — built 2026-11-27, **waiting for Jose's review**
 
 ## Done
+- [Claude Code] Merged Codex Tasks 1–4 + fixes round 1 into main; Confirm build check registered; demo page removed (2026-11-27)
+- [Claude Code] Temp hero clip from Drive encoded with scripts/encode-media.sh, playing on home (local only, not in git) (2026-11-27)
 - [Codex] Task 1 — media encoding script — codex/media-script — done 2026-11-27, reviewed by Claude Code
 - [Codex] Task 2 — Confirm build check — codex/confirm-check — done 2026-11-27, reviewed by Claude Code
 - [Codex] Task 3 — quote form research — codex/form-research — done 2026-11-27, reviewed by Claude Code

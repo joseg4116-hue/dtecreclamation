@@ -41,6 +41,14 @@ Logo: white 30-year logo (`src/assets/dtec_30_years_white.png`, made from the tr
 `dtec_30_years.png`). `site.yearsBadge = 30` everywhere years appear.
 Hero: plain charcoal (no photo) until Matthew's clip lands — Jose removed the trustdtec stand-in photo 11-27.
 
+## Quote form (Jose 11-27: use Vercel; send to estimating@ + pedro@trustdtec.com)
+Replaces the Formspree recommendation in docs/codex/form-research.md.
+- `src/pages/api/quote.ts` — Vercel Function; validates, honeypot + timing check, emails via Resend.
+- `src/pages/api/plan-upload.ts` — issues a token so the browser uploads the plan sheet straight to
+  Vercel Blob (PDF/PNG/JPG ≤ 25 MB, random unguessable URL); the email carries the link.
+- Env vars: RESEND_API_KEY, QUOTE_FROM, QUOTE_TO, BLOB_READ_WRITE_TOKEN, PUBLIC_QUOTE_LIVE (see .env.example).
+- Sending from @trustdtec.com needs Resend domain verification (DNS records on trustdtec.com).
+
 ## Site map
 | Route | Page | Phase |
 |---|---|---|

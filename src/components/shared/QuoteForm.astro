@@ -1,13 +1,12 @@
 ---
-// Quote form. Posts to PUBLIC_FORM_ENDPOINT (set in .env; the service is decided in
-// docs/codex/form-research.md). Works without JS as a plain multipart POST; with JS it
-// submits in place and shows a status message.
+// Quote form → /api/quote (Vercel Function, emails estimating via Resend).
+// With JS: an optional plan sheet uploads straight from the browser to Vercel Blob (≤ 25 MB) and only
+// its link is sent, then the result shows in place. Without JS: a plain POST of the text fields.
 import Confirm from "./Confirm.astro";
 import { quote } from "../../data/home";
 import { site } from "../../data/site";
 
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || "";
-const key = import.meta.env.PUBLIC_FORM_KEY || "";
+const live = import.meta.env.PUBLIC_QUOTE_LIVE === "true";
 const f = quote.form;
 const input =
   "mt-1 block w-full border border-text-subtle bg-white px-3 py-2.5 text-text-dark focus:border-charcoal focus:outline-2 focus:outline-yellow";
@@ -16,57 +15,82 @@ const input =
 <form
   id="quote-form"
   class="card space-y-4 border-t-[5px] border-yellow text-text-dark"
-  action={endpoint || undefined}
+  action="/api/quote"
   method="POST"
-  enctype="multipart/form-data"
-  data-endpoint={endpoint}
+  data-success={f.success}
+  data-error={`${f.error} ${site.phone}.`}
+  data-uploading={f.uploading}
 >
-  {!endpoint && <Confirm note="Form endpoint not set — add PUBLIC_FORM_ENDPOINT to .env" />}
-  {key && <input type="hidden" name="access_key" value={key} />}
-  <input type="hidden" name="subject" value="New DTEC Reclamation quote request" />
+  {!live && <Confirm note="Quote email not live yet — needs Resend + Blob keys on Vercel, then PUBLIC_QUOTE_LIVE=true" />}
   <!-- honeypot: real people never see this -->
   <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
   <label class="block text-sm font-semibold">
     {f.name}
-    <input class={input} name="name" autocomplete="name" required />
+    <input class={input} name="name" autocomplete="name" maxlength="120" required />
   </label>
   <label class="block text-sm font-semibold">
     {f.contact}
-    <input class={input} name="contact" autocomplete="email" required />
+    <input class={input} name="contact" autocomplete="email" maxlength="160" required />
   </label>
   <label class="block text-sm font-semibold">
     {f.site}
-    <input class={input} name="site" required />
+    <input class={input} name="site" maxlength="300" required />
   </label>
   <label class="block text-sm font-semibold">
     {f.upload}
-    <input class="mt-1 block w-full text-sm file:mr-3 file:border-0 file:bg-light-gray file:px-3 file:py-2 file:font-semibold" type="file" name="plan_sheet" accept=".pdf,.png,.jpg,.jpeg" />
+    <input class="mt-1 block w-full text-sm file:mr-3 file:border-0 file:bg-light-gray file:px-3 file:py-2 file:font-semibold" type="file" name="plan_sheet" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" />
+    <span class="mt-1 block text-xs font-normal text-text-muted">{f.uploadHint}</span>
   </label>
   <button type="submit" class="btn-dark w-full py-3.5 text-[15px]">{f.submit}</button>
   <p id="quote-status" class="text-sm" role="status" aria-live="polite"></p>
 </form>
 
-<script define:vars={{ success: f.success, error: f.error, phone: site.phone }}>
-  const form = document.getElementById("quote-form");
-  const status = document.getElementById("quote-status");
+<script>
+  import { upload } from "@vercel/blob/client";
+
+  const MAX_BYTES = 25 * 1024 * 1024;
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
+  const status = document.getElementById("quote-status")!;
+  const started = Date.now();
+
   form?.addEventListener("submit", async (e) => {
-    const endpoint = form.dataset.endpoint;
-    if (!endpoint) {
-      e.preventDefault();
-      status.textContent = "Form endpoint not configured yet (dev).";
-      return;
-    }
     e.preventDefault();
-    const btn = form.querySelector("button[type=submit]");
+    const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const fd = new FormData(form);
+    const file = fd.get("plan_sheet");
     btn.disabled = true;
+    status.textContent = "";
     try {
-      const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      let planUrl = "";
+      let planName = "";
+      if (file instanceof File && file.size > 0) {
+        if (file.size > MAX_BYTES) throw new Error("too-big");
+        status.textContent = form.dataset.uploading ?? "Uploading…";
+        const safe = file.name.replace(/[^\w.\-]+/g, "_").slice(-80);
+        const blob = await upload(`plan-sheets/${safe}`, file, { access: "public", handleUploadUrl: "/api/plan-upload" });
+        planUrl = blob.url;
+        planName = file.name;
+      }
+      const res = await fetch("/api/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: fd.get("name"),
+          contact: fd.get("contact"),
+          site: fd.get("site"),
+          botcheck: fd.get("botcheck") ? "1" : "",
+          elapsedMs: Date.now() - started,
+          planUrl,
+          planName,
+        }),
+      });
       if (!res.ok) throw new Error(String(res.status));
       form.reset();
-      status.textContent = success;
-    } catch {
-      status.textContent = `${error} ${phone}.`;
+      status.textContent = form.dataset.success ?? "";
+    } catch (err) {
+      status.textContent =
+        (err as Error).message === "too-big" ? "That file is over 25 MB — please email it instead." : (form.dataset.error ?? "");
     } finally {
       btn.disabled = false;
     }
