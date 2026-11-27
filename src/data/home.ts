@@ -8,13 +8,15 @@
 // {years} is replaced with site.yearsBadge.
 
 export const hero = {
-  eyebrow: "DTEC Reclamation · {years} years keeping Colorado sites compliant",
-  title: ["From Dirt to Done.", "Seeded to Spec —", "Guaranteed."],
-  sub: "We put the right seed in the ground at the right rate, cover it right, and prove it with paperwork you can hand to the inspector. You only pay for the acres we actually seed.",
+  // Rewritten 11-27 after studying other reclamation/hydroseeding sites: say what we do and where,
+  // name who it's for, then give a quote button + the phone number.
+  eyebrow: "DTEC Reclamation · Seeding & revegetation across Colorado",
+  title: ["Seeded, stabilized,", "and off your permit."],
+  sub: "Drill seeding, broadcast seeding, hydroseeding and mulch for general contractors, developers and metro districts. We work to your schedule and your plan's spec, and hand you the paperwork the inspector needs to close out.",
   primaryCta: { label: "Get a Site Quote", href: "#quote" },
-  secondaryCta: { label: "How Seeding Works (2-min read)", href: "/seeding-101" },
+  secondaryCta: { label: "Call 303.306.1606", href: "tel:+13033061606" },
   proof: [
-    "Seed tags on every job",
+    "{years} years keeping Colorado sites compliant",
     "Rate & coverage verified",
     "Billed on measured acres",
     "Transparent, line-item pricing",
@@ -109,16 +111,16 @@ export const audience = {
     { title: "Metro districts", body: "Native stands that meet spec and hold up long-term." },
   ],
   clientLogos: 5, // placeholder slots until real, approved client logos arrive
-  certsTitle: "Certified & affiliated",
+  certsTitle: "Trust DTEC", // same block as trustdtec.com
   certsBody:
     "We are committed to continual learning and are engaged with many industry groups to keep us at the top of our game.",
-  // Same logos trustdtec.com shows. Keep only the ones DTEC Reclamation can show; set verified: true once confirmed.
+  // Same logos as trustdtec.com (Jose 11-27: copy what trustdtec.com has).
   certs: [
-    { name: "IECA Member", logo: "logo-ieca.png", verified: false },
-    { name: "CPESC", logo: "logo-cpesc.png", verified: false },
-    { name: "CISEC", logo: "logo-CISEC.png", verified: false },
-    { name: "Home Builders Association of Metro Denver", logo: "logo-hba-denver.png", verified: false },
-    { name: "Associated General Contractors of America", logo: "logo-assoc-contractors.png", verified: false },
+    { name: "IECA Member", logo: "logo-ieca.png", verified: true },
+    { name: "CPESC", logo: "logo-cpesc.png", verified: true },
+    { name: "CISEC", logo: "logo-CISEC.png", verified: true },
+    { name: "Home Builders Association of Metro Denver", logo: "logo-hba-denver.png", verified: true },
+    { name: "Associated General Contractors of America", logo: "logo-assoc-contractors.png", verified: true },
   ],
   // Never invent a quote. Leave null until there's a genuine, approved testimonial.
   testimonial: null as null | { quote: string; name: string; title: string; company: string },

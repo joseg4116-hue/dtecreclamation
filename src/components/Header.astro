@@ -25,11 +25,13 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
     <a href="/" class="shrink-0" aria-label={`${site.name} — home`}>
       <Image src={logo} alt={`DTEC ${site.yearsBadge} Years`} width={232} class="h-auto w-[150px] lg:w-[232px]" loading="eager" />
     </a>
-    <div class="hidden text-right font-heading text-[14px] font-bold uppercase lg:block">
-      <p class="text-white">{header.tagline}</p>
-      <p class="mt-3 flex justify-end gap-9">
-        {header.links.map((l) => <a href={l.href} class="text-teal hover:text-white">{l.label}</a>)}
-      </p>
+    <div class="hidden text-right font-heading font-bold uppercase lg:block">
+      <p class="text-[22px] tracking-[0.08em] text-white">{header.tagline}</p>
+      {header.links.length > 0 && (
+        <p class="mt-3 flex justify-end gap-9 text-[14px]">
+          {header.links.map((l) => <a href={l.href} class="text-teal hover:text-white">{l.label}</a>)}
+        </p>
+      )}
     </div>
     <button
       id="menu-btn"

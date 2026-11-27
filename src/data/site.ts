@@ -25,11 +25,8 @@ export const nav = [
 
 // Brand row on the right of the header (trustdtec.com: "DOWN TO EARTH COMPLIANCE" + teal links)
 export const header = {
-  tagline: "DTEC Reclamation · Down to Earth Compliance",
-  links: [
-    { label: "Erosion Control & BMPs", href: "https://trustdtec.com" },
-    { label: "Aplica ya", href: "https://trustdtec.com/aplica/" },
-  ],
+  tagline: "Reclamation",
+  links: [] as { label: string; href: string }[], // Apply Now / Aplica ya removed from the header (Jose 11-27)
 };
 
 export const footer = {

@@ -50,7 +50,7 @@ const posterFile = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : und
 
 <div class="bg-charcoal text-white">
   <ul class="wrap grid grid-cols-1 gap-2 py-4 text-[14px] sm:grid-cols-2 lg:flex lg:justify-between">
-    {hero.proof.map((p) => <li><span class="font-bold text-yellow" aria-hidden="true">✓</span> {p}</li>)}
+    {hero.proof.map((p) => <li><span class="font-bold text-yellow" aria-hidden="true">✓</span> <Rich text={p} /></li>)}
   </ul>
 </div>
 
