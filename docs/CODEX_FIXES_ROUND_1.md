@@ -6,7 +6,7 @@
 
 Claude Code reviewed Tasks 1–4. All four work and pass testing. Thanks. Three things need fixing before Jose merges them. The rules in `docs/CODEX_PROMPT.md` still apply. Exceptions are listed below.
 
-First: `git fetch`. `origin/main` is now **`e1fcc4f`**. It includes a trustdtec.com restyle and removes the temporary hero photo.
+First: `git fetch`. `origin/main` is now **`043c53a`** (use the latest if newer). It includes a trustdtec.com restyle and removes the temporary hero photo.
 
 ## Fix 1 — Agent log protocol (all four branches)
 Problems:
@@ -15,7 +15,7 @@ Problems:
 - All four branches edit the same spot in `docs/AGENT_LOG.md`, so merging them conflicts.
 
 Do this:
-1. Rebase each of your four task branches onto `origin/main` (`e1fcc4f`). They are your own branches, so rebasing them is fine. **Drop every `docs/AGENT_LOG.md` change from the task branches.** After rebasing, `git diff origin/main codex/<task> -- docs/AGENT_LOG.md` must be empty for all four.
+1. Rebase each of your four task branches onto the latest `origin/main`. They are your own branches, so rebasing them is fine. **Drop every `docs/AGENT_LOG.md` change from the task branches.** After rebasing, `git diff origin/main codex/<task> -- docs/AGENT_LOG.md` must be empty for all four.
 2. Make **one** new branch, `codex/agent-log`, from `origin/main`, with a single commit to `docs/AGENT_LOG.md` that:
    - removes the `(not started)` line
    - adds under **Done**, one line per task:
