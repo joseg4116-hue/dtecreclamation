@@ -20,8 +20,8 @@ Do this:
    - removes the `(not started)` line
    - adds under **Done**, one line per task:
      `- [Codex] Task N — <one-line summary> — codex/<branch> — done 2026-11-27, reviewed by Claude Code`
-   - adds under **In progress**: `- [Codex] Fixes round 1 (docs/CODEX_FIXES_ROUND_1.md) — started <date>`
-     Then, as the last step of this whole fix round, move it to Done in the same branch.
+   - changes the existing **In progress** line `- [Codex] Fixes round 1 … — requested 2026-11-27` to
+     say `started <date>`. As the last step of this fix round, move it to Done in the same branch.
 3. **From now on:** task branches never touch `docs/AGENT_LOG.md`. All log updates go on a small `codex/agent-log` branch, so parallel task branches can't conflict.
 
 ## Fix 2 — Declare the confirm-check dependencies (`codex/confirm-check`)
