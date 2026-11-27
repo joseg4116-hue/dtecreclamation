@@ -1,16 +1,19 @@
 ---
+// trustdtec.com "What's Your Challenge Today?" pattern: gray band, centered label-box title, white cards.
 import { pain } from "../../data/home";
 ---
 
-<section class="wrap py-16 sm:py-20">
-  <h2 class="text-3xl sm:text-4xl">{pain.title}</h2>
-  <p class="mt-3 max-w-2xl text-text-muted sm:text-lg">{pain.body}</p>
-  <div class="mt-8 grid gap-4 md:grid-cols-3">
+<section class="bg-light-gray py-16 sm:py-20">
+  <div class="wrap text-center">
+    <h2 class="title-box">{pain.title}</h2>
+    <p class="mx-auto mt-5 max-w-3xl text-[16px] text-text-dark sm:text-[18px]">{pain.body}</p>
+  </div>
+  <div class="wrap mt-10 grid gap-6 md:grid-cols-3">
     {
       pain.cards.map((c) => (
         <div class="card">
-          <h3 class="text-xl">{c.title}</h3>
-          <p class="mt-2 text-sm text-text-muted">{c.body}</p>
+          <h3 class="title-card">{c.title}</h3>
+          <p class="mt-2">{c.body}</p>
         </div>
       ))
     }

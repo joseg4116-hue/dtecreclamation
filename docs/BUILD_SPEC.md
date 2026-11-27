@@ -15,21 +15,31 @@ Audience: GCs, developers, metro districts. They skim — tables, graphics, phot
 Stack: Astro + Tailwind, static output, Git/GitHub. No CMS. All copy in `src/data/*.ts` /
 `src/content/*` so non-coders can edit text without touching components.
 
-## Approved palette (Jose OK'd 11-27)
-See `src/styles/global.css` — the ONE place colors live. Names follow the training app
-(`components/handbook/theme.ts` in `dtec-training`). trustdtec.com uses the same charcoal
-`#2D2926` and a yellow `#D4C304` (app: `#C9B10A`), fonts Arvo (headings) + Open Sans (body).
+## Look & feel: match trustdtec.com (~99%), Jose 2026-11-27
+Jose: "match the trustdtec.com website more — come close to font, layout to a 99%."
+Joel's wireframe still sets **section order and copy**; trustdtec.com sets **everything visual**.
 
-| Wireframe role | Token |
-|---|---|
-| Dark background (hero overlay, quote CTA, footer) | `charcoal` |
-| Primary brand (guarantee block, "We seed" bar) | `panel` / `charcoal` |
-| Accent / CTA (buttons, eyebrows, warm-season) | `yellow` (dark text on it) |
-| Secondary accent (cool-season) | `teal` from trustdtec.com — flagged with `<Confirm>` |
-| Light page background | `lightGray` |
-| Muted band | `muted` |
+Measured from trustdtec.com's live CSS / computed styles (11-27):
+- Header: 40px slate utility bar (phone · email · LinkedIn) → 116px charcoal brand row (white logo,
+  Arvo bold caps tagline + teal caps links) → 57px charcoal nav row, Arvo 14px links, 3px yellow
+  rule over the current page. Our nav row is sticky and carries Get a Quote.
+- Type: Arvo 700 for H1 (60px) and display headings; Arvo 400 for footer column titles (26px);
+  Open Sans for everything else. Body 14px/1.7 #666, weight 500. Section titles in the trustdtec
+  "label box" (Open Sans Light 35px, white on charcoal) or plain Open Sans 28px. Card heads Open
+  Sans 600 20px #535A5B.
+- Square corners everywhere. Buttons square, Open Sans 14px with a › chevron, soft shadow.
+- Bands: white / gray #E6E8E8 / charcoal / slate. Content width 80% up to 1080px.
+- Footer: 5px yellow top rule, charcoal, Contact Us / Quick Links / In a Jam?, yellow links, © bar.
+- Cert logos: same files trustdtec.com shows (src/assets/certs), grayscale, flagged until OK'd.
 
-Logo: `public/images/dtec_30_years.png`. `site.yearsBadge = 30` everywhere years appear.
+Tokens live ONLY in `src/styles/global.css`: charcoal #2D2926, panel #3A3530, yellow #D4C304
+(trustdtec's yellow, replaces the app's #C9B10A), teal #00BAB3, slate #6A7576 (trustdtec #717C7D
+darkened a hair for WCAG AA), light-gray #E6E8E8, text #666 / #535A5B / #2D2926.
+Cool-season = teal, warm-season = yellow.
+
+Logo: white 30-year logo (`src/assets/dtec_30_years_white.png`, made from the training app's
+`dtec_30_years.png`). `site.yearsBadge = 30` everywhere years appear.
+Hero: until Matthew's clip lands, the trustdtec.com hydroseed-truck photo is a flagged stand-in.
 
 ## Site map
 | Route | Page | Phase |

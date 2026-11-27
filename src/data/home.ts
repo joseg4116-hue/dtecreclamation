@@ -108,13 +108,15 @@ export const audience = {
   ],
   clientLogos: 5, // placeholder slots until real, approved client logos arrive
   certsTitle: "Certified & affiliated",
-  // Keep only the ones DTEC actually holds. Each shows a Confirm badge until verified.
+  certsBody:
+    "We are committed to continual learning and are engaged with many industry groups to keep us at the top of our game.",
+  // Same logos trustdtec.com shows. Keep only the ones DTEC Reclamation can show; set verified: true once confirmed.
   certs: [
-    { name: "IECA", verified: false },
-    { name: "CPESC", verified: false },
-    { name: "CISEC", verified: false },
-    { name: "HBA Denver", verified: false },
-    { name: "Associated Contractors", verified: false },
+    { name: "IECA Member", logo: "logo-ieca.png", verified: false },
+    { name: "CPESC", logo: "logo-cpesc.png", verified: false },
+    { name: "CISEC", logo: "logo-CISEC.png", verified: false },
+    { name: "Home Builders Association of Metro Denver", logo: "logo-hba-denver.png", verified: false },
+    { name: "Associated General Contractors of America", logo: "logo-assoc-contractors.png", verified: false },
   ],
   // Never invent a quote. Leave null until there's a genuine, approved testimonial.
   testimonial: null as null | { quote: string; name: string; title: string; company: string },

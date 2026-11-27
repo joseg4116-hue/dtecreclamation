@@ -21,9 +21,9 @@ const describe = (start: number, end: number) =>
   start === 1 && end === 12 ? "year-round" : `${monthNames[Math.floor(start) - 1]} to ${monthLabel(end)}`;
 ---
 
-<figure class="card">
-  <h3 class="text-lg sm:text-xl">{title}</h3>
-  <figcaption class="mt-1 text-sm text-text-muted">
+<figure class="card border border-border">
+  <h3 class="title-card">{title}</h3>
+  <figcaption class="mt-1 text-text-muted">
     {caption}
     {confirm && <Confirm note={confirm} />}
   </figcaption>
@@ -40,11 +40,11 @@ const describe = (start: number, end: number) =>
             <div class="text-sm font-semibold">{row.name}</div>
             <div class="relative grid h-7 grid-cols-24">
               <div class="pointer-events-none absolute inset-0 grid grid-cols-12">
-                {months.map(() => <span class="border-l border-light-gray first:border-l-0" />)}
+                {months.map(() => <span class="border-l border-border first:border-l-0" />)}
               </div>
               {row.bars.map((b) => (
                 <div
-                  class={`relative flex items-center justify-center overflow-hidden rounded px-2 text-[0.7rem] font-semibold whitespace-nowrap sm:text-xs ${colorClass[row.color]}`}
+                  class={`relative flex items-center justify-center overflow-hidden px-2 text-[0.7rem] font-semibold whitespace-nowrap sm:text-xs ${colorClass[row.color]}`}
                   style={`grid-column: ${colStart(b.start)} / ${colEnd(b.end)}`}
                 >
                   {b.label && <span class="truncate">{b.label}</span>}
