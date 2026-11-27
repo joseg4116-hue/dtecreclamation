@@ -4,6 +4,7 @@ Both agents (Claude Code, Codex) update this file when they start or finish a ta
 Jose reads this to see what's happening.
 
 ## In progress
+- [Codex] Fixes round 1 — see `docs/CODEX_FIXES_ROUND_1.md` — requested 2026-11-27
 - [Claude Code] Phase A home page — `main` — built 2026-11-27, **waiting for Jose's review**
 - [Codex] (not started) Tasks 1–4 in `docs/CODEX_PROMPT.md`
 
