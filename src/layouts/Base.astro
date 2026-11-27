@@ -20,6 +20,7 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Seeded t
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#2d2926" />
+    {import.meta.env.PUBLIC_NOINDEX === "true" && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={fullTitle} />

@@ -34,7 +34,7 @@ const posterFile = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : und
   <div class="wrap py-20 sm:py-28 lg:py-36">
     <p class="eyebrow-dark [text-shadow:0_1px_6px_rgb(0_0_0/0.6)]">
       <Rich text={hero.eyebrow} />
-      {!hasVideo && <Confirm note="Hero video not in yet — public/media/hero-hydroseed.mp4" />}
+      {!hasVideo && <Confirm note="Hero video coming — hydroseeder footage from Matthew" />}
       {hasVideo && hero.tempVideo && <Confirm note="Temporary test clip — replace with Matthew's hero footage" />}
     </p>
     <h1 class="title-display mt-4 max-w-[680px] text-[38px] leading-[1.1] text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.5)] sm:text-[52px] lg:text-[60px]">
