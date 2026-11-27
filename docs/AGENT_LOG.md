@@ -8,6 +8,8 @@ Jose reads this to see what's happening.
 - [Claude Code] Phase A home page — `main` — built 2026-11-27, **waiting for Jose's review**
 
 ## Done
+- [Claude Code] Draft hosted for team review: https://dtec-reclamation.vercel.app (Vercel project dtec-reclamation, CLI deploys — not linked to GitHub yet; CONFIRM badges on, noindex) (2026-11-27)
+- [Claude Code] Header 'Reclamation' only, hero rewritten, seed-tags proof point removed, Trust DTEC certs (2026-11-27)
 - [Claude Code] Merged Codex Tasks 1–4 + fixes round 1 into main; Confirm build check registered; demo page removed (2026-11-27)
 - [Claude Code] Temp hero clip from Drive encoded with scripts/encode-media.sh, playing on home (local only, not in git) (2026-11-27)
 - [Codex] Task 1 — media encoding script — codex/media-script — done 2026-11-27, reviewed by Claude Code
