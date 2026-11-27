@@ -3,9 +3,29 @@
 Both agents (Claude Code, Codex) update this file when they start or finish a task.
 Jose reads this to see what's happening.
 
+## ⏸ Paused 2026-11-27 — how to resume
+**Draft:** https://dtec-reclamation.vercel.app (Vercel project `dtec-reclamation`, deploy from this repo with
+`npx --yes vercel@latest deploy --prod --yes --scope jose-g-projects`; not git-connected yet).
+CONFIRM badges + noindex are on via Vercel env (`PUBLIC_SHOW_CONFIRM`, `PUBLIC_NOINDEX`) — remove at launch.
+
+**Waiting on the team** (Jose emailing them):
+- Joel: guarantee terms, "1–3 growing seasons", 70% cover target, check-in / spot-reseed terms, acreage method (drone/GPS), keep "Steps 3 & 4"?, OK to show trustdtec certs
+- Pedro: "what established looks like" video (60–90 s) + accuracy check of methods/mixes
+- Matthew: landscape 1080p+ hero clip (hydroseeder on slope/pond bank) + method clips + before/after → Drive `DTEC Reclamation Website/media`
+- Everyone: approved client logos, one real testimonial, seed-supplier check of growth bars
+- Decisions: web address (e.g. reclamation.trustdtec.com?) and a trustdtec.com sender for quote emails
+
+**On hold:** quote email relay (`server/dtec-quote`, copied to the server, not installed) until a trustdtec.com sender
+(e.g. alias quotes@trustdtec.com + app password) exists.
+
+**Next build work:** Phase B pages (Seeding 101 + drill/hydro/broadcast, Guarantee, Permit Closeout, Native Mixes),
+then Phase C (About, /quote). Possible Codex task: bitrate cap in `scripts/encode-media.sh`.
+
+**Temp hero clip:** Jose's screencast, on the Vercel draft only (excluded from git). Replace before launch.
+
 ## In progress
 - [Claude Code] Quote form: Vercel Function → home-server relay (Gmail) + Vercel Blob — code done + tested locally 2026-11-27; **ON HOLD (Jose 11-27): sender must be a trustdtec.com (or site-domain) address first; server install + Vercel project wait until then**
-- [Claude Code] Phase A home page — `main` — built 2026-11-27, **waiting for Jose's review**
+- [Claude Code] Phase A home page — `main` — draft shared 2026-11-27, **waiting for team feedback**
 
 ## Done
 - [Claude Code] Draft hosted for team review: https://dtec-reclamation.vercel.app (Vercel project dtec-reclamation, CLI deploys — not linked to GitHub yet; CONFIRM badges on, noindex) (2026-11-27)
