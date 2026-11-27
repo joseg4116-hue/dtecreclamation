@@ -1,0 +1,69 @@
+---
+// Jan–Dec growth chart. Bars come from src/data/growth.ts (half-month precision).
+// Reusable on /seeding-101.
+import Confirm from "./Confirm.astro";
+import { growthRows, months, monthNames } from "../../data/growth";
+
+interface Props {
+  title: string;
+  caption: string;
+  confirm?: string;
+}
+const { title, caption, confirm } = Astro.props;
+
+const colorClass = { charcoal: "bg-charcoal text-white", teal: "bg-teal", yellow: "bg-yellow" } as const;
+// 24 half-month columns. start 3 = start of March; end 5 = end of May; end 8.5 = mid-August.
+const colStart = (m: number) => Math.round((m - 1) * 2) + 1;
+const colEnd = (m: number) => Math.round(m * 2) + 1;
+const monthLabel = (m: number) =>
+  `${Number.isInteger(m) ? "" : "mid-"}${monthNames[Math.ceil(m) - 1]}`;
+const describe = (start: number, end: number) =>
+  start === 1 && end === 12 ? "year-round" : `${monthNames[Math.floor(start) - 1]} to ${monthLabel(end)}`;
+---
+
+<figure class="card">
+  <h3 class="text-lg sm:text-xl">{title}</h3>
+  <figcaption class="mt-1 text-sm text-text-muted">
+    {caption}
+    {confirm && <Confirm note={confirm} />}
+  </figcaption>
+
+  <div class="mt-5" aria-hidden="true">
+    <div class="grid grid-cols-[1fr] gap-y-3 sm:grid-cols-[9rem_1fr] sm:items-center sm:gap-x-3">
+      <div class="hidden sm:block"></div>
+      <div class="grid grid-cols-12 text-center text-xs font-bold text-text-muted">
+        {months.map((m) => <span>{m}</span>)}
+      </div>
+      {
+        growthRows.map((row) => (
+          <>
+            <div class="text-sm font-semibold">{row.name}</div>
+            <div class="relative grid h-7 grid-cols-24">
+              <div class="pointer-events-none absolute inset-0 grid grid-cols-12">
+                {months.map(() => <span class="border-l border-light-gray first:border-l-0" />)}
+              </div>
+              {row.bars.map((b) => (
+                <div
+                  class={`relative flex items-center justify-center overflow-hidden rounded px-2 text-[0.7rem] font-semibold whitespace-nowrap sm:text-xs ${colorClass[row.color]}`}
+                  style={`grid-column: ${colStart(b.start)} / ${colEnd(b.end)}`}
+                >
+                  {b.label && <span class="truncate">{b.label}</span>}
+                </div>
+              ))}
+            </div>
+          </>
+        ))
+      }
+    </div>
+  </div>
+
+  <ul class="sr-only">
+    {
+      growthRows.map((row) => (
+        <li>
+          {row.name}: {row.bars.map((b) => b.label ?? describe(b.start, b.end)).join(" and ")}
+        </li>
+      ))
+    }
+  </ul>
+</figure>

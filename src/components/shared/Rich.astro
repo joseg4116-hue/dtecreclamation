@@ -1,0 +1,41 @@
+---
+// Renders a copy string from src/data with two markers:
+//   **bold**        → <strong>
+//   [[text|note]]   → text + <Confirm note> badge (dev/preview only)
+// and replaces {years} with site.yearsBadge.
+import Confirm from "./Confirm.astro";
+import { site } from "../../data/site";
+
+interface Props {
+  text: string;
+}
+const raw = Astro.props.text.replaceAll("{years}", String(site.yearsBadge));
+
+type Seg = { kind: "text" | "bold"; value: string } | { kind: "confirm"; value: string; note: string };
+const segs: Seg[] = raw
+  .split(/(\*\*[^*]+\*\*|\[\[[^\]]*\]\])/)
+  .filter((s) => s !== "")
+  .map((s): Seg => {
+    if (s.startsWith("**") && s.endsWith("**")) return { kind: "bold", value: s.slice(2, -2) };
+    if (s.startsWith("[[") && s.endsWith("]]")) {
+      const [value, note = "needs confirming"] = s.slice(2, -2).split("|");
+      return { kind: "confirm", value: value.trim(), note: note.trim() };
+    }
+    return { kind: "text", value: s };
+  });
+---
+
+{
+  segs.map((s) =>
+    s.kind === "bold" ? (
+      <strong>{s.value}</strong>
+    ) : s.kind === "confirm" ? (
+      <>
+        {s.value}
+        <Confirm note={s.note} />
+      </>
+    ) : (
+      s.value
+    ),
+  )
+}

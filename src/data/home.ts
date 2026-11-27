@@ -1,0 +1,138 @@
+// HOME PAGE COPY — from Joel's wireframe (docs/Down_To_Earth_Compliance___Website_Wireframe.pdf).
+// Edit text here; no need to touch components.
+//
+// Two small markers work inside any text:
+//   **bold text**          → bold
+//   [[text|note]]          → text that still needs confirming. Shows a yellow badge in dev/preview,
+//                            plain text in production. The build lists every one left.
+// {years} is replaced with site.yearsBadge.
+
+export const hero = {
+  eyebrow: "DTEC Reclamation · {years} years keeping Colorado sites compliant",
+  title: ["From Dirt to Done.", "Seeded to Spec —", "Guaranteed."],
+  sub: "We put the right seed in the ground at the right rate, cover it right, and prove it with paperwork you can hand to the inspector. You only pay for the acres we actually seed.",
+  primaryCta: { label: "Get a Site Quote", href: "#quote" },
+  secondaryCta: { label: "How Seeding Works (2-min read)", href: "/seeding-101" },
+  proof: [
+    "Seed tags on every job",
+    "Rate & coverage verified",
+    "Billed on measured acres",
+    "Transparent, line-item pricing",
+  ],
+  videoAlt: "Hydroseeder spraying seed and mulch across a slope",
+};
+
+export const pain = {
+  title: "Every month your site isn't green costs you.",
+  body: "Bare dirt keeps your stormwater permit open, keeps the inspector coming back, and keeps the BMP maintenance bills rolling in. Seeding done right is how you get out.",
+  cards: [
+    { title: "Stabilize the site", body: "Roots hold soil. Mulch holds seed until roots take over." },
+    { title: "Close out the permit", body: "Established vegetation is the finish line for most stormwater permits." },
+    { title: "Stop the BMP bills", body: "No more wattle repairs, silt fence resets and monthly inspections." },
+  ],
+};
+
+export const guarantee = {
+  eyebrow: "The Down to Earth Guarantee",
+  title: ["Built to spec. Proven on paper.", "Or we make it right."],
+  aside: "We can't control the weather. We control everything else — and we prove it.",
+  cards: [
+    { n: "01", title: "Right seed", body: "The exact mix on your plan or spec. Seed tags photographed and handed over." },
+    { n: "02", title: "Right rate", body: "Pounds of seed per acre logged against the spec — no thinning the mix." },
+    { n: "03", title: "Right coverage", body: "Straw or hydromulch at spec rate, photo-documented across the site." },
+    { n: "04", title: "Right acres", body: "You're billed for measured acreage [[drone/GPS map|Confirm acreage method]], not a guess." },
+  ],
+  packet:
+    "Every job ends with a **Closeout Proof Packet**: seed tags, rate log, coverage photos and an acreage map. If anything doesn't match spec, we fix it at our cost.",
+  packetConfirm: "Confirm final guarantee terms (Joel sign-off)",
+  packetCta: { label: "See a sample packet", href: "/guarantee#packet" },
+};
+
+export const mix = {
+  title: "Steps 3 & 4 · The mix and the timing",
+  titleConfirm: "Wireframe has no visible Steps 1 & 2 — keep the numbering?",
+  body: "Colorado native mixes blend multiple species of native grass so something is growing most of the year. The particular species chosen are all adapted to Colorado's climate and ideally are based on your site's soil type and nutrient availability.",
+  cool: {
+    title: "Cool-season grasses",
+    body: "Grow in spring and fall, slow down in summer heat.",
+    examples: "wheatgrasses, bromes, fescues",
+  },
+  warm: {
+    title: "Warm-season grasses",
+    body: "Green up late, then grow through the summer heat.",
+    examples: "blue grama, buffalograss, sideoats grama, switchgrass",
+  },
+  colorConfirm: "Cool-season color (teal, from trustdtec.com) — not in the training app palette",
+  timeline: {
+    title: "Natives grow on their own schedule. We seed on yours.",
+    caption: "Typical growth periods, for illustration.",
+    confirm: "Confirm growth bars with seed supplier",
+  },
+  cards: [
+    { title: "Seed goes in as soon as possible", body: "We work with your construction schedule and site access, not the calendar. When the ground is ready, we're there." },
+    { title: "Native seed knows how to wait", body: "Colorado natives are adapted to sit in the soil until moisture and temperature are right, then germinate on their own." },
+    { title: "Mulch holds it in place", body: "Straw or hydromulch keeps seed protected and on site while it waits for its moment." },
+  ],
+};
+
+export const natives = {
+  quote: "“We seed what's on the plan — or help you pick a mix if there isn't one.”",
+  body: "Municipalities, MHFD and metro districts call out native mixes because they handle our dry climate, need little water once established, and hold soil long-term. We know the local specs and the plan reviewers.",
+  link: { label: "Read: native mixes & agency specs →", href: "/native-mixes" },
+};
+
+export const finish = {
+  eyebrow: "The Finish Line",
+  title: "What “established” actually means",
+  video: {
+    label: "▶ VIDEO: Pedro on site — “What ‘established’ looks like (and what it doesn't)” · 60–90 sec, captioned",
+    slot: "pedro-established",
+  },
+  lead: "Seed goes down in a day. Roots take a season or two. We stay with it until the inspector signs off.",
+  body: "Your permit closes when vegetation is established — not when seed goes down. Natives are slow; a good stand can take [[1–3 growing seasons|Confirm establishment timeframe]]. Here's how we get you there:",
+  steps: [
+    "Seed and mulch to spec (with proof packet)",
+    "Check-ins through the growing season [[ |Confirm check-in terms]]",
+    "Spot reseeding where needed [[ |Confirm spot-reseeding terms]]",
+    "Closeout photos and documentation for the inspector",
+  ],
+  target: "Typical target: [[70%|Confirm cover target]] of pre-disturbance cover — confirm against your permit.",
+};
+
+export const audience = {
+  title: "Built for the people who own the dirt",
+  columns: [
+    { title: "General contractors", body: "Get off the site and off the permit on schedule." },
+    { title: "Developers", body: "Clear line-item pricing and no surprise change orders." },
+    { title: "Metro districts", body: "Native stands that meet spec and hold up long-term." },
+  ],
+  clientLogos: 5, // placeholder slots until real, approved client logos arrive
+  certsTitle: "Certified & affiliated",
+  // Keep only the ones DTEC actually holds. Each shows a Confirm badge until verified.
+  certs: [
+    { name: "IECA", verified: false },
+    { name: "CPESC", verified: false },
+    { name: "CISEC", verified: false },
+    { name: "HBA Denver", verified: false },
+    { name: "Associated Contractors", verified: false },
+  ],
+  // Never invent a quote. Leave null until there's a genuine, approved testimonial.
+  testimonial: null as null | { quote: string; name: string; title: string; company: string },
+};
+
+export const quote = {
+  title: "Ready to get your site green and your permit closed?",
+  body: "Send us your plan sheet or site address. You'll get a line-item quote with method, mix, mulch and measured acreage.",
+  strong: "Your schedule sets the start date. We'll handle the rest.",
+  jamBefore: "In a jam? Call",
+  jamAfter: "— we can help.",
+  form: {
+    name: "Name",
+    contact: "Email or phone",
+    site: "Site address or project name",
+    upload: "Upload plan sheet (optional)",
+    submit: "Get My Quote",
+    success: "Thanks — we got it. We'll be in touch soon.",
+    error: "Something went wrong. Please call us at",
+  },
+};

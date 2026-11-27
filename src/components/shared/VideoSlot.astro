@@ -1,0 +1,39 @@
+---
+// A video slot from the media plan. Until public/media/<slot>.mp4 exists, shows a striped
+// placeholder with `label`. Below-the-fold videos load nothing until played (preload="none").
+import fs from "node:fs";
+import path from "node:path";
+
+interface Props {
+  slot: string;
+  label: string;
+  class?: string;
+}
+const { slot, label, class: cls = "" } = Astro.props;
+const media = (f: string) => fs.existsSync(path.join(process.cwd(), "public/media", f));
+const hasMp4 = media(`${slot}.mp4`);
+const hasWebm = media(`${slot}.webm`);
+const hasPoster = media(`${slot}-poster.jpg`);
+const hasVtt = media(`${slot}.vtt`);
+---
+
+{
+  hasMp4 ? (
+    <video
+      class={`aspect-video w-full rounded-(--radius-card) bg-charcoal object-cover ${cls}`}
+      controls
+      preload="none"
+      playsinline
+      poster={hasPoster ? `/media/${slot}-poster.jpg` : undefined}
+      aria-label={label}
+    >
+      {hasWebm && <source src={`/media/${slot}.webm`} type="video/webm" />}
+      <source src={`/media/${slot}.mp4`} type="video/mp4" />
+      {hasVtt && <track kind="captions" src={`/media/${slot}.vtt`} srclang="en" label="English" default />}
+    </video>
+  ) : (
+    <div class={`ph-box aspect-video w-full ${cls}`} role="img" aria-label={`Video coming soon: ${label}`}>
+      <span class="max-w-sm">{label}</span>
+    </div>
+  )
+}

@@ -1,0 +1,21 @@
+---
+import Rich from "../shared/Rich.astro";
+import VideoSlot from "../shared/VideoSlot.astro";
+import { finish } from "../../data/home";
+---
+
+<section class="wrap grid grid-cols-1 items-start gap-8 py-16 sm:py-20 md:grid-cols-2 md:gap-10" aria-labelledby="finish-title">
+  <VideoSlot slot={finish.video.slot} label={finish.video.label} class="md:min-h-56" />
+  <div>
+    <p class="eyebrow-light">{finish.eyebrow}</p>
+    <h2 id="finish-title" class="mt-3 text-3xl sm:text-4xl">{finish.title}</h2>
+    <p class="mt-4 text-text-muted">
+      <strong class="text-text-dark">{finish.lead}</strong>
+      <Rich text={finish.body} />
+    </p>
+    <ol class="mt-4 list-decimal space-y-1.5 pl-5">
+      {finish.steps.map((s) => <li><Rich text={s} /></li>)}
+    </ol>
+    <p class="mt-4 text-sm text-text-muted"><Rich text={finish.target} /></p>
+  </div>
+</section>

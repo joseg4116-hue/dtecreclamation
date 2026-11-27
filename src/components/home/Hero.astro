@@ -1,0 +1,58 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import Rich from "../shared/Rich.astro";
+import { hero } from "../../data/home";
+
+const slot = "hero-hydroseed";
+const has = (f: string) => fs.existsSync(path.join(process.cwd(), "public/media", f));
+const hasVideo = has(`${slot}.mp4`);
+const poster = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : undefined;
+---
+
+<section class="relative isolate overflow-hidden bg-charcoal text-white">
+  <!-- Background: video when the clip exists, else poster, else striped placeholder -->
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    {
+      hasVideo ? (
+        <video id="hero-video" class="h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" poster={poster}>
+          {has(`${slot}.webm`) && <source src={`/media/${slot}.webm`} type="video/webm" />}
+          <source src={`/media/${slot}.mp4`} type="video/mp4" />
+        </video>
+      ) : poster ? (
+        <img src={poster} alt="" class="h-full w-full object-cover" fetchpriority="high" />
+      ) : (
+        <div class="h-full w-full bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.04)_0_18px,transparent_18px_36px)]" />
+      )
+    }
+    <div class="absolute inset-0 bg-charcoal/75"></div>
+  </div>
+
+  <div class="wrap pt-16 pb-12 sm:pt-24 sm:pb-20">
+    <p class="eyebrow-dark"><Rich text={hero.eyebrow} /></p>
+    <h1 class="mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl">
+      {hero.title.map((line) => <span class="block">{line}</span>)}
+    </h1>
+    <p class="mt-6 max-w-xl text-base text-white/85 sm:text-lg">{hero.sub}</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href={hero.primaryCta.href} class="btn-accent">{hero.primaryCta.label}</a>
+      <a href={hero.secondaryCta.href} class="btn-ghost">{hero.secondaryCta.label}</a>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10 bg-black/35">
+    <ul class="wrap grid grid-cols-1 gap-2 py-4 text-sm sm:grid-cols-2 lg:flex lg:gap-8">
+      {hero.proof.map((p) => <li><span class="text-yellow" aria-hidden="true">✓</span> {p}</li>)}
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Reduced motion: stop the background video and show its poster frame only.
+  const v = document.getElementById("hero-video") as HTMLVideoElement | null;
+  if (v && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    v.removeAttribute("autoplay");
+    v.pause();
+    v.currentTime = 0;
+  }
+</script>

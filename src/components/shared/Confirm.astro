@@ -1,0 +1,23 @@
+---
+// Yellow dev-only flag for anything that still needs confirming.
+// Visible in `astro dev` and in builds with PUBLIC_SHOW_CONFIRM=true (previews).
+// Hidden in production. The build check (integrations/confirm-check.mjs) lists every one left.
+interface Props {
+  note: string;
+}
+const { note } = Astro.props;
+const showConfirm =
+  import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_CONFIRM === "true";
+---
+
+{
+  showConfirm && (
+    <span
+      class="mx-1 inline-block rounded bg-[#ffe14d] px-1.5 py-0.5 align-middle font-sans text-[0.7rem] leading-tight font-bold tracking-normal text-black normal-case ring-1 ring-black/40"
+      data-confirm
+      title="Dev flag — hidden in production"
+    >
+      ⚑ CONFIRM: {note}
+    </span>
+  )
+}

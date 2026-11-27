@@ -1,0 +1,25 @@
+---
+import { site, footer } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 bg-charcoal text-sm text-text-subtle">
+  <div class="wrap border-b border-white/10 py-5">
+    <p>
+      {footer.crossLink.text}
+      <a href={site.parentUrl} class="ml-1 font-bold text-yellow hover:underline">{footer.crossLink.linkText}</a>
+    </p>
+  </div>
+  <div class="wrap flex flex-col gap-3 py-6 md:flex-row md:items-center md:justify-between">
+    <p>© {year} DTEC · {site.company} · {site.address}</p>
+    <p class="flex flex-wrap gap-x-2 gap-y-1">
+      <a href={site.phoneHref} class="hover:text-white">{site.phone}</a>
+      <span aria-hidden="true">·</span>
+      <a href={`mailto:${site.email}`} class="hover:text-white">{site.email}</a>
+      <span aria-hidden="true">·</span>
+      <a href={site.linkedinUrl} class="hover:text-white" rel="noopener">LinkedIn</a>
+      <span aria-hidden="true">·</span>
+      <a href={site.careersUrl} class="hover:text-white" lang="es">Aplica ya</a>
+    </p>
+  </div>
+</footer>

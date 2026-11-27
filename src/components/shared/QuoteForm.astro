@@ -1,0 +1,74 @@
+---
+// Quote form. Posts to PUBLIC_FORM_ENDPOINT (set in .env; the service is decided in
+// docs/codex/form-research.md). Works without JS as a plain multipart POST; with JS it
+// submits in place and shows a status message.
+import Confirm from "./Confirm.astro";
+import { quote } from "../../data/home";
+import { site } from "../../data/site";
+
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || "";
+const key = import.meta.env.PUBLIC_FORM_KEY || "";
+const f = quote.form;
+const input =
+  "mt-1 block w-full rounded-md border border-border bg-white px-3 py-2.5 text-text-dark focus:border-charcoal focus:outline-2 focus:outline-yellow";
+---
+
+<form
+  id="quote-form"
+  class="card space-y-4 text-text-dark"
+  action={endpoint || undefined}
+  method="POST"
+  enctype="multipart/form-data"
+  data-endpoint={endpoint}
+>
+  {!endpoint && <Confirm note="Form endpoint not set — add PUBLIC_FORM_ENDPOINT to .env" />}
+  {key && <input type="hidden" name="access_key" value={key} />}
+  <input type="hidden" name="subject" value="New DTEC Reclamation quote request" />
+  <!-- honeypot: real people never see this -->
+  <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <label class="block text-sm font-semibold">
+    {f.name}
+    <input class={input} name="name" autocomplete="name" required />
+  </label>
+  <label class="block text-sm font-semibold">
+    {f.contact}
+    <input class={input} name="contact" autocomplete="email" required />
+  </label>
+  <label class="block text-sm font-semibold">
+    {f.site}
+    <input class={input} name="site" required />
+  </label>
+  <label class="block text-sm font-semibold">
+    {f.upload}
+    <input class="mt-1 block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-light-gray file:px-3 file:py-2 file:font-semibold" type="file" name="plan_sheet" accept=".pdf,.png,.jpg,.jpeg" />
+  </label>
+  <button type="submit" class="btn-accent w-full py-3.5 text-base">{f.submit}</button>
+  <p id="quote-status" class="text-sm" role="status" aria-live="polite"></p>
+</form>
+
+<script define:vars={{ success: f.success, error: f.error, phone: site.phone }}>
+  const form = document.getElementById("quote-form");
+  const status = document.getElementById("quote-status");
+  form?.addEventListener("submit", async (e) => {
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      e.preventDefault();
+      status.textContent = "Form endpoint not configured yet (dev).";
+      return;
+    }
+    e.preventDefault();
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true;
+    try {
+      const res = await fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.textContent = success;
+    } catch {
+      status.textContent = `${error} ${phone}.`;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
