@@ -14,3 +14,12 @@ No source changes are needed to merge this research branch. If Jose approves For
 ## Questions for Jose
 
 Is 200 submissions per month enough, and who should receive quotes and retain the plan sheets?
+
+## Fixes round 1
+
+Rebased onto `1325045` and moved agent log updates to `codex/agent-log`. Compared the research file against the reviewed commit and verified it was unchanged.
+
+```bash
+git diff --exit-code c19282a HEAD -- docs/codex/form-research.md
+git diff --exit-code origin/main HEAD -- docs/AGENT_LOG.md
+```
