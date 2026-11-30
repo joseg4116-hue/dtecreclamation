@@ -22,12 +22,19 @@ CONFIRM badges + noindex are on via Vercel env (`PUBLIC_SHOW_CONFIRM`, `PUBLIC_N
 then Phase C (About, /quote). Possible Codex task: bitrate cap in `scripts/encode-media.sh`.
 
 **Temp hero clip:** Jose's screencast, on the Vercel draft only (excluded from git). Replace before launch.
+It is NOT in the repo, so a fresh clone deploys with no hero video. Before any deploy, make sure
+`public/media/hero-hydroseed.mp4` exists: `bash scripts/encode-media.sh "<Drive>/DTEC Reclamation Website/media/Videos/Screencast From 2026-11-27 12-23-21.mp4" hero-hydroseed --mute`.
+
+**One link only:** Jose has shared https://dtec-reclamation.vercel.app with the team. Deploy to production only;
+don't hand out preview URLs.
 
 ## In progress
 - [Claude Code] Quote form: Vercel Function → home-server relay (Gmail) + Vercel Blob — code done + tested locally 2026-11-27; **ON HOLD (Jose 11-27): sender must be a trustdtec.com (or site-domain) address first; server install + Vercel project wait until then**
 - [Claude Code] Phase A home page — `main` — draft shared 2026-11-27, **waiting for team feedback**
 
 ## Done
+- [Claude Code] Motion layer on the home page for the team demo: grass divider (`GrassDivider.astro`), scroll reveals + stagger, growth-bar fill, word-by-word reading highlight on the natives quote, hero rise-in + scroll push-in, yellow scroll progress bar, hover lifts. All gated behind `html.motion` (JS on + no reduced-motion) — see `src/scripts/motion.ts` and the MOTION block in `global.css`. Deployed to the draft (2026-11-30)
+- [Claude Code] Re-cloned repo onto Jose's PC (old local copy was gone), re-encoded temp hero clip from Drive, redeployed — the video had dropped off the draft (2026-11-30)
 - [Claude Code] Draft hosted for team review: https://dtec-reclamation.vercel.app (Vercel project dtec-reclamation, CLI deploys — not linked to GitHub yet; CONFIRM badges on, noindex) (2026-11-27)
 - [Claude Code] Header 'Reclamation' only, hero rewritten, seed-tags proof point removed, Trust DTEC certs (2026-11-27)
 - [Claude Code] Merged Codex Tasks 1–4 + fixes round 1 into main; Confirm build check registered; demo page removed (2026-11-27)
