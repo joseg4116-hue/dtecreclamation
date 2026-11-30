@@ -21,7 +21,7 @@ const describe = (start: number, end: number) =>
   start === 1 && end === 12 ? "year-round" : `${monthNames[Math.floor(start) - 1]} to ${monthLabel(end)}`;
 ---
 
-<figure class="card border border-border">
+<figure class="card border border-border" data-reveal>
   <h3 class="title-card">{title}</h3>
   <figcaption class="mt-1 text-text-muted">
     {caption}
@@ -35,7 +35,7 @@ const describe = (start: number, end: number) =>
         {months.map((m) => <span>{m}</span>)}
       </div>
       {
-        growthRows.map((row) => (
+        growthRows.map((row, ri) => (
           <>
             <div class="text-sm font-semibold">{row.name}</div>
             <div class="relative grid h-7 grid-cols-24">
@@ -44,8 +44,8 @@ const describe = (start: number, end: number) =>
               </div>
               {row.bars.map((b) => (
                 <div
-                  class={`relative flex items-center justify-center overflow-hidden px-2 text-[0.7rem] font-semibold whitespace-nowrap sm:text-xs ${colorClass[row.color]}`}
-                  style={`grid-column: ${colStart(b.start)} / ${colEnd(b.end)}`}
+                  class={`grow-bar relative flex items-center justify-center overflow-hidden px-2 text-[0.7rem] font-semibold whitespace-nowrap sm:text-xs ${colorClass[row.color]}`}
+                  style={`grid-column: ${colStart(b.start)} / ${colEnd(b.end)}; --i:${ri}`}
                 >
                   {b.label && <span class="truncate">{b.label}</span>}
                 </div>

@@ -49,7 +49,7 @@ const isCurrent = (href: string) => (href === "/" ? current === "/" : current.st
   </div>
 </div>
 
-<header class="sticky top-0 z-50 border-t border-white/15 bg-charcoal">
+<header data-header class="sticky top-0 z-50 border-t border-white/15 bg-charcoal transition-shadow duration-300 [&.is-scrolled]:shadow-[0_6px_18px_rgb(0_0_0/0.35)]">
   <div class="wrap flex h-[57px] items-center justify-between">
     <nav aria-label="Main" class="hidden h-full items-stretch gap-[37px] lg:flex">
       {

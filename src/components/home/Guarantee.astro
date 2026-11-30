@@ -7,7 +7,7 @@ import { guarantee as g } from "../../data/home";
 
 <section class="bg-charcoal py-16 text-white sm:py-20" aria-labelledby="guarantee-title">
   <div class="wrap">
-    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between" data-reveal data-stagger>
       <div>
         <p class="eyebrow-dark">{g.eyebrow}</p>
         <h2 id="guarantee-title" class="title-display mt-3 text-[30px] leading-tight text-white sm:text-[40px]">
@@ -17,10 +17,10 @@ import { guarantee as g } from "../../data/home";
       <p class="max-w-xs text-text-subtle">{g.aside}</p>
     </div>
 
-    <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-stagger>
       {
         g.cards.map((c) => (
-          <li class="border-t-[3px] border-yellow bg-panel p-5">
+          <li class="draw-top lift bg-panel p-5 pt-[23px]">
             <span class="font-heading text-[34px] font-bold text-yellow" aria-hidden="true">{c.n}</span>
             <h3 class="mt-1 font-sans text-[20px] font-semibold text-white">{c.title}</h3>
             <p class="mt-2 text-text-subtle"><Rich text={c.body} /></p>
@@ -29,7 +29,7 @@ import { guarantee as g } from "../../data/home";
       }
     </ol>
 
-    <div class="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between">
+    <div class="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between" data-reveal>
       <p class="max-w-3xl text-white/90">
         <Rich text={g.packet} />
         <Confirm note={g.packetConfirm} />

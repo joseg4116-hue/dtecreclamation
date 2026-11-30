@@ -4,14 +4,14 @@ import { pain } from "../../data/home";
 ---
 
 <section class="bg-light-gray py-16 sm:py-20">
-  <div class="wrap text-center">
+  <div class="wrap text-center" data-reveal data-stagger>
     <h2 class="title-box">{pain.title}</h2>
     <p class="mx-auto mt-5 max-w-3xl text-[16px] text-text-dark sm:text-[18px]">{pain.body}</p>
   </div>
-  <div class="wrap mt-10 grid gap-6 md:grid-cols-3">
+  <div class="wrap mt-10 grid gap-6 md:grid-cols-3" data-reveal data-stagger>
     {
       pain.cards.map((c) => (
-        <div class="card">
+        <div class="card lift">
           <h3 class="title-card">{c.title}</h3>
           <p class="mt-2">{c.body}</p>
         </div>

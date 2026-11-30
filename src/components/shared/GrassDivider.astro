@@ -1,0 +1,45 @@
+---
+// A strip of grass that sprouts up out of the band below as it scrolls into view.
+// Blades are generated at build time from a fixed seed, so the pattern is stable between builds.
+// Decorative only (aria-hidden). Without motion (no JS / reduced motion) it simply shows grown grass.
+interface Props {
+  /** Background behind the blades (the band above). */
+  bg?: string;
+  /** Blade fill (should match the band below so the grass grows out of it). */
+  color?: string;
+  height?: number;
+}
+const { bg = "bg-light-gray", color = "#2d2926", height = 64 } = Astro.props;
+
+const W = 1440;
+let seed = 20261127;
+const rand = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+
+type Blade = { d: string; fill: string; delay: number };
+const blades: Blade[] = [];
+for (let x = -6; x < W + 6; x += 5 + rand() * 5) {
+  const h = height * (0.35 + rand() * 0.65);
+  const w = 2.2 + rand() * 2.6;
+  const lean = (rand() - 0.5) * 22;
+  const top = height - h;
+  const ctrl = (rand() - 0.5) * 10;
+  const d = `M${(x - w).toFixed(1)} ${height} Q${(x + ctrl).toFixed(1)} ${(top + h * 0.45).toFixed(1)} ${(x + lean).toFixed(1)} ${top.toFixed(1)} Q${(x + ctrl + w * 0.6).toFixed(1)} ${(top + h * 0.5).toFixed(1)} ${(x + w).toFixed(1)} ${height} Z`;
+  const r = rand();
+  const fill = r < 0.06 ? "var(--color-yellow)" : r < 0.22 ? "var(--color-slate)" : color;
+  // Grow outward from the middle, with a little jitter
+  const delay = (Math.abs(x - W / 2) / (W / 2)) * 0.6 + rand() * 0.25;
+  blades.push({ d, fill, delay });
+}
+---
+
+<div class={`${bg} overflow-hidden leading-[0]`} data-reveal="grow" aria-hidden="true">
+  <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="xMidYMax slice" class="block w-full" style={`height:${height}px`}>
+    {
+      blades.map((b) => (
+        <g class="grass-sway" style={`--d:${b.delay.toFixed(2)}s`}>
+          <path class="grass-blade" d={b.d} fill={b.fill} style={`--d:${b.delay.toFixed(2)}s`} />
+        </g>
+      ))
+    }
+  </svg>
+</div>

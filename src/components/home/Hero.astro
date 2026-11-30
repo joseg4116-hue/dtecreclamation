@@ -32,16 +32,16 @@ const posterFile = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : und
   </div>
 
   <div class="wrap py-20 sm:py-28 lg:py-36">
-    <p class="eyebrow-dark [text-shadow:0_1px_6px_rgb(0_0_0/0.6)]">
+    <p class="hero-rise eyebrow-dark [text-shadow:0_1px_6px_rgb(0_0_0/0.6)]" style="--i:0">
       <Rich text={hero.eyebrow} />
       {!hasVideo && <Confirm note="Hero video coming — hydroseeder footage from Matthew" />}
       {hasVideo && hero.tempVideo && <Confirm note="Temporary test clip — replace with Matthew's hero footage" />}
     </p>
     <h1 class="title-display mt-4 max-w-[680px] text-[38px] leading-[1.1] text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.5)] sm:text-[52px] lg:text-[60px]">
-      {hero.title.map((line) => <span class="block">{line}</span>)}
+      {hero.title.map((line, i) => <span class="hero-rise block" style={`--i:${i + 1}`}>{line}</span>)}
     </h1>
-    <p class="mt-6 max-w-xl text-[16px] leading-relaxed text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.6)] sm:text-[18px]">{hero.sub}</p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+    <p class="hero-rise mt-6 max-w-xl text-[16px] leading-relaxed text-white [text-shadow:0_1px_6px_rgb(0_0_0/0.6)] sm:text-[18px]" style={`--i:${hero.title.length + 1}`}>{hero.sub}</p>
+    <div class="hero-rise mt-8 flex flex-col gap-3 sm:flex-row" style={`--i:${hero.title.length + 2}`}>
       <a href={hero.primaryCta.href} class="btn-accent">{hero.primaryCta.label}</a>
       <a href={hero.secondaryCta.href} class="btn-dark">{hero.secondaryCta.label}</a>
     </div>
@@ -49,7 +49,7 @@ const posterFile = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : und
 </section>
 
 <div class="bg-charcoal text-white">
-  <ul class="wrap grid grid-cols-1 gap-2 py-4 text-[14px] sm:grid-cols-2 lg:flex lg:justify-between">
+  <ul class="wrap grid grid-cols-1 gap-2 py-4 text-[14px] sm:grid-cols-2 lg:flex lg:justify-between" data-reveal data-stagger>
     {hero.proof.map((p) => <li><span class="font-bold text-yellow" aria-hidden="true">✓</span> <Rich text={p} /></li>)}
   </ul>
 </div>

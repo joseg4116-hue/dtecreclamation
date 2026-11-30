@@ -5,9 +5,9 @@ import { natives } from "../../data/home";
 <section class="bg-light-gray">
   <div class="wrap flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
     <div class="max-w-3xl">
-      <p class="font-sans text-[24px] leading-snug font-light text-text-dark sm:text-[30px]">{natives.quote}</p>
-      <p class="mt-3">{natives.body}</p>
+      <p class="font-sans text-[24px] leading-snug font-light text-text-dark sm:text-[30px]" data-read>{natives.quote}</p>
+      <p class="mt-3" data-reveal>{natives.body}</p>
     </div>
-    <a href={natives.link.href} class="btn-dark shrink-0 self-start md:self-center">{natives.link.label.replace(/\s*→$/, "")}</a>
+    <a href={natives.link.href} class="btn-dark shrink-0 self-start md:self-center" data-reveal>{natives.link.label.replace(/\s*→$/, "")}</a>
   </div>
 </section>
