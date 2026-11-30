@@ -4,8 +4,9 @@ Both agents (Claude Code, Codex) update this file when they start or finish a ta
 Jose reads this to see what's happening.
 
 ## ⏸ Paused 2026-11-27 — how to resume
-**Draft:** https://dtec-reclamation.vercel.app (Vercel project `dtec-reclamation`, deploy from this repo with
-`npx --yes vercel@latest deploy --prod --yes --scope jose-g-projects`; not git-connected yet).
+**Draft:** https://dtec-reclamation.vercel.app (Vercel project `dtec-reclamation`). **It IS git-connected:**
+every push to `main` auto-deploys to production. Manual deploy also works:
+`npx --yes vercel@latest deploy --prod --yes --scope jose-g-projects`.
 CONFIRM badges + noindex are on via Vercel env (`PUBLIC_SHOW_CONFIRM`, `PUBLIC_NOINDEX`) — remove at launch.
 
 **Waiting on the team** (Jose emailing them):
@@ -21,9 +22,9 @@ CONFIRM badges + noindex are on via Vercel env (`PUBLIC_SHOW_CONFIRM`, `PUBLIC_N
 **Next build work:** Phase B pages (Seeding 101 + drill/hydro/broadcast, Guarantee, Permit Closeout, Native Mixes),
 then Phase C (About, /quote). Possible Codex task: bitrate cap in `scripts/encode-media.sh`.
 
-**Temp hero clip:** Jose's screencast, on the Vercel draft only (excluded from git). Replace before launch.
-It is NOT in the repo, so a fresh clone deploys with no hero video. Before any deploy, make sure
-`public/media/hero-hydroseed.mp4` exists: `bash scripts/encode-media.sh "<Drive>/DTEC Reclamation Website/media/Videos/Screencast From 2026-11-27 12-23-21.mp4" hero-hydroseed --mute`.
+**Temp hero clip:** Jose's screencast, **committed to the repo** (`public/media/hero-hydroseed.*`, ~11 MB) as of
+2026-11-30 because git auto-deploys were wiping it off the draft. Replace with Matthew's footage before launch
+(re-encode with `scripts/encode-media.sh <file> hero-hydroseed`, same filenames) and commit the swap.
 
 **One link only:** Jose has shared https://dtec-reclamation.vercel.app with the team. Deploy to production only;
 don't hand out preview URLs.
@@ -33,6 +34,7 @@ don't hand out preview URLs.
 - [Claude Code] Phase A home page — `main` — draft shared 2026-11-27, **waiting for team feedback**
 
 ## Done
+- [Claude Code] Temp hero clip committed to git: the push of the motion work auto-deployed from GitHub without it and the video vanished from the draft; promoted the previous CLI deploy, then committed the clip (Jose's call) (2026-11-30)
 - [Claude Code] Motion layer on the home page for the team demo: grass divider (`GrassDivider.astro`), scroll reveals + stagger, growth-bar fill, word-by-word reading highlight on the natives quote, hero rise-in + scroll push-in, yellow scroll progress bar, hover lifts. All gated behind `html.motion` (JS on + no reduced-motion) — see `src/scripts/motion.ts` and the MOTION block in `global.css`. Deployed to the draft (2026-11-30)
 - [Claude Code] Re-cloned repo onto Jose's PC (old local copy was gone), re-encoded temp hero clip from Drive, redeployed — the video had dropped off the draft (2026-11-30)
 - [Claude Code] Draft hosted for team review: https://dtec-reclamation.vercel.app (Vercel project dtec-reclamation, CLI deploys — not linked to GitHub yet; CONFIRM badges on, noindex) (2026-11-27)
