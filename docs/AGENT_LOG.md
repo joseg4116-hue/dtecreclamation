@@ -34,6 +34,7 @@ don't hand out preview URLs.
 - [Claude Code] Phase A home page — `main` — draft shared 2026-11-27, **waiting for team feedback**
 
 ## Done
+- [Claude Code] New DTEC 30 "Field" logo animation as a skippable intro (`public/dtec-intro.js` + `.mp4`, once per browser session, `?intro` replays; remove the one script line in `Base.astro` to turn it off) and the vector 30-year logo in the header (2026-12-13)
 - [Claude Code] Temp hero clip committed to git: the push of the motion work auto-deployed from GitHub without it and the video vanished from the draft; promoted the previous CLI deploy, then committed the clip (Jose's call) (2026-11-30)
 - [Claude Code] Motion layer on the home page for the team demo: grass divider (`GrassDivider.astro`), scroll reveals + stagger, growth-bar fill, word-by-word reading highlight on the natives quote, hero rise-in + scroll push-in, yellow scroll progress bar, hover lifts. All gated behind `html.motion` (JS on + no reduced-motion) — see `src/scripts/motion.ts` and the MOTION block in `global.css`. Deployed to the draft (2026-11-30)
 - [Claude Code] Re-cloned repo onto Jose's PC (old local copy was gone), re-encoded temp hero clip from Drive, redeployed — the video had dropped off the draft (2026-11-30)
