@@ -34,6 +34,7 @@ don't hand out preview URLs.
 - [Claude Code] Phase A home page — `main` — draft shared 2026-11-27, **waiting for team feedback**
 
 ## Done
+- [Claude Code] About: removed the "sole focus" line copied from trustdtec.com (Jose OK, 2026-12-14)
 - [Claude Code] Removed the temporary hero clip from the home page (Jose: it made him dizzy). Hero is the plain charcoal band again; any replacement should be slow and steady — check with Jose first. Old files are in git history + Drive (2026-12-14)
 - [Claude Code] About > Join Us: Team Leader replaced by CDL Driver, Operator, Reclamation Specialist (email Pedro to apply; no descriptions yet). Home testimonial = Ben West, Kiewit, from trustdtec.com (2026-12-14)
 - [Claude Code] About page (`/about`, copy in `src/data/about.ts`) copied from trustdtec.com; Pedro Valenzuela, Seeding Manager, replaces Jaime — photo + bio placeholder until Jose sends them. Truck photos and "Blankets" left out; "sole focus" line flagged CONFIRM (2026-12-14)

@@ -20,7 +20,6 @@ export const columns = [
       "Our expert installers listen for your direction, but don't need hand holding on your project.",
       "Sister company Summit Services Group: We “get” the basics of good stormwater design.",
       "Great regulator relationships and reputation across the Front Range.",
-      "[[Erosion control and sediment control are our sole focus. No distractions!|Copied from trustdtec.com — odd on a seeding site. Keep, reword or remove?]]",
     ],
   },
   {
