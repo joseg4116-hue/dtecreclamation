@@ -25,7 +25,7 @@ export const hero = {
   ],
   videoAlt: "Hydroseeder spraying seed and mulch across a slope",
   // true while public/media/hero-hydroseed.* is Jose's temporary test clip (shows a CONFIRM flag)
-  tempVideo: true,
+  tempVideo: false,
 };
 
 export const pain = {
