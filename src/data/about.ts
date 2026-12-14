@@ -86,8 +86,12 @@ export const team = {
 export const join = {
   title: "Join Us",
   body: "Down to Earth Compliance is committed to excellence in everything it does, and that begins with its team members. DTEC provides competitive pay rates and benefit packages. It prides itself on quality and a culture of integrity, hard work, and caring. DTEC is an equal opportunity employer and promotes a drug-free workplace.",
+  // No href = the card opens an email to site.email with the job title as the subject.
+  // Add a one-line body to any job when there's an approved description.
   jobs: [
-    { title: "Team Leader", body: "The Team Leader is responsible for running a team of 2-5 members.", href: "https://trustdtec.com/team-leader/" },
+    { title: "CDL Driver", body: null as string | null, href: null as string | null },
+    { title: "Operator", body: null, href: null },
+    { title: "Reclamation Specialist", body: null, href: null },
     { title: "Erosion Control Installer", body: "Expect hard, physically demanding work OUTSIDE, in all conditions.", href: "https://trustdtec.com/erosion-control-installer/" },
   ],
 };

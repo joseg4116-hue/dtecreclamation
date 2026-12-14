@@ -129,8 +129,13 @@ export const audience = {
     { name: "Home Builders Association of Metro Denver", logo: "logo-hba-denver.png", verified: true },
     { name: "Associated General Contractors of America", logo: "logo-assoc-contractors.png", verified: true },
   ],
-  // Never invent a quote. Leave null until there's a genuine, approved testimonial.
-  testimonial: null as null | { quote: string; name: string; title: string; company: string },
+  // Real testimonial published on trustdtec.com (Jose 12-14). Never invent a quote.
+  testimonial: {
+    quote: "I have worked with an array of stormwater management and erosion control contractors in my career, and DTEC is easily the best.",
+    name: "Ben West, CPESC, CISEC, CESSWI",
+    title: "Project Environmental Coordinator",
+    company: "Kiewit",
+  } as null | { quote: string; name: string; title: string; company: string },
 };
 
 export const quote = {
