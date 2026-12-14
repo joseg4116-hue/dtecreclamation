@@ -14,7 +14,7 @@ export const hero = {
   // name who it's for, then give a quote button + the phone number.
   eyebrow: "DTEC Reclamation · Seeding & revegetation across Colorado",
   title: ["Seeded, stabilized,", "and off your permit."],
-  sub: "Drill seeding, broadcast seeding, hydroseeding and mulch for general contractors, developers and metro districts. We work to your schedule and your plan's spec, and hand you the paperwork the inspector needs to close out.",
+  sub: "Drill seeding, skid steer seeding, hydroseeding and mulch for general contractors, developers and metro districts. We work to your schedule and your plan's spec, and hand you the paperwork the inspector needs to close out.",
   primaryCta: { label: "Get a Site Quote", href: "#quote" },
   secondaryCta: { label: `Call ${site.phone}`, href: site.phoneHref },
   proof: [
@@ -55,8 +55,7 @@ export const guarantee = {
 };
 
 export const mix = {
-  title: "Steps 3 & 4 · The mix and the timing",
-  titleConfirm: "Wireframe has no visible Steps 1 & 2 — keep the numbering?",
+  title: "The mix and the timing",
   body: "Colorado native mixes blend multiple species of native grass so something is growing most of the year. The particular species chosen are all adapted to Colorado's climate and ideally are based on your site's soil type and nutrient availability.",
   cool: {
     title: "Cool-season grasses",
