@@ -48,16 +48,13 @@ const posterFile = has(`${slot}-poster.jpg`) ? `/media/${slot}-poster.jpg` : und
   </div>
 </section>
 
-<!-- Proof points: cards that pop in one after another, once (PROOF CARDS in global.css) -->
-<div class="bg-charcoal pt-2 pb-10">
-  <ul class="wrap grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-stagger>
+<!-- Proof points: plain line of checks; each one jumps forward on mouse-over (PROOF POINTS in global.css) -->
+<div class="bg-charcoal text-white">
+  <ul class="wrap grid grid-cols-1 py-2 text-[14px] sm:grid-cols-2 lg:flex lg:justify-between" data-reveal data-stagger>
     {
       hero.proof.map((p) => (
-        <li class="proof-card flex items-center gap-4 bg-white p-4 text-[16px] leading-snug font-bold text-text-dark">
-          <span class="proof-check flex h-11 w-11 shrink-0 items-center justify-center bg-yellow" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M4 12.5l5.5 5.5L20 6.5" /></svg>
-          </span>
-          <span><Rich text={p} /></span>
+        <li class="proof-point py-2">
+          <span class="proof-pop inline-block"><span class="proof-check inline-block font-bold text-yellow" aria-hidden="true">✓</span> <Rich text={p} /></span>
         </li>
       ))
     }
