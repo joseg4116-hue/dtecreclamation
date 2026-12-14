@@ -41,7 +41,7 @@ Logo: white 30-year logo (`src/assets/dtec_30_years_white.png`, made from the tr
 `dtec_30_years.png`). `site.yearsBadge = 30` everywhere years appear.
 Hero: plain charcoal (no photo) until Matthew's clip lands — Jose removed the trustdtec stand-in photo 11-27.
 
-## Quote form (Jose 11-27: Vercel + his home server instead of Resend; to estimating@ + pedro@trustdtec.com)
+## Quote form (Jose 11-27: Vercel + his home server instead of Resend; to pedro@trustdtec.com ONLY, Jose 12-14)
 Replaces the Formspree recommendation in docs/codex/form-research.md.
 - `src/pages/api/quote.ts` — Vercel Function; validates, honeypot + timing check, then POSTs the quote
   HMAC-signed (timestamp + body, 5-min window) to the home-server relay.
@@ -61,7 +61,6 @@ Replaces the Formspree recommendation in docs/codex/form-research.md.
 | `/seeding-101` (+ `/drill-seeding`, `/hydroseeding`, `/broadcast-seeding`) | Methods hub + details | B |
 | `/native-mixes` | Native mixes & agency specs | B |
 | `/guarantee` | Guarantee + sample proof packet (`#packet`) | B |
-| `/permit-closeout` | What "established" means | B |
 | `/about`, `/quote` | Team / standalone quote form | C |
 
 ## Flags — `<Confirm>` component

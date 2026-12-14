@@ -16,7 +16,7 @@ if [ ! -f "$ENVF" ]; then
 import secrets, sys
 open(sys.argv[1], "w").write(
     "QUOTE_SECRET=" + secrets.token_hex(32) + "\n"
-    "QUOTE_TO=estimating@trustdtec.com,pedro@trustdtec.com\n"
+    "QUOTE_TO=pedro@trustdtec.com\n"
     "QUOTE_FROM_NAME=DTEC Reclamation Website\n"
     "SMTP_ENV=~/.config/goformz/smtp.env\n")
 PY

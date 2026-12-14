@@ -7,6 +7,8 @@ import { audience as a } from "../../data/home";
 
 const logos = import.meta.glob<{ default: ImageMetadata }>("../../assets/certs/*.png", { eager: true });
 const logoFor = (file: string) => logos[`../../assets/certs/${file}`]?.default;
+const clientLogos = import.meta.glob<{ default: ImageMetadata }>("../../assets/clients/*.png", { eager: true });
+const clientLogoFor = (file: string) => clientLogos[`../../assets/clients/${file}`].default;
 ---
 
 <section class="bg-white py-16 sm:py-20" aria-labelledby="audience-title">
@@ -23,9 +25,14 @@ const logoFor = (file: string) => logos[`../../assets/certs/${file}`]?.default;
       }
     </div>
 
-    <!-- Client logos: placeholders until real, approved logos arrive -->
-    <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" aria-label="Clients" data-reveal data-stagger>
-      {Array.from({ length: a.clientLogos }).map(() => <li class="ph-box h-20">CLIENT LOGO</li>)}
+    <ul class="mt-12 grid grid-cols-2 items-center gap-x-6 gap-y-8 lg:grid-cols-4" aria-label="Clients" data-reveal data-stagger>
+      {
+        a.clients.map((c) => (
+          <li class="flex justify-center">
+            <Image src={clientLogoFor(c.logo)} alt={c.name} width={380} class={`cert-logo h-auto max-w-full ${c.size}`} />
+          </li>
+        ))
+      }
     </ul>
   </div>
 </section>

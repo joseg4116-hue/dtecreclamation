@@ -111,7 +111,13 @@ export const audience = {
     { title: "Developers", body: "Clear line-item pricing and no surprise change orders." },
     { title: "Metro districts", body: "Native stands that meet spec and hold up long-term." },
   ],
-  clientLogos: 5, // placeholder slots until real, approved client logos arrive
+  // Clients (Jose 12-14). Files live in src/assets/clients. `size` evens out how big each one looks.
+  clients: [
+    { name: "Coyote Ridge Construction", logo: "coyote-ridge.png", size: "w-[130px]" },
+    { name: "Brink Constructors", logo: "brink.png", size: "w-[150px]" },
+    { name: "Brinkmann Constructors", logo: "brinkmann.png", size: "w-[190px]" },
+    { name: "W.E. O'Neil Construction", logo: "we-oneil.png", size: "w-[165px]" },
+  ],
   certsTitle: "Trust DTEC", // same block as trustdtec.com
   certsBody:
     "We are committed to continual learning and are engaged with many industry groups to keep us at the top of our game.",

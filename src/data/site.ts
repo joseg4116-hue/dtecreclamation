@@ -6,7 +6,7 @@ export const site = {
   company: "Down to Earth Compliance, LLC",
   phone: "970.406.8934", // Pedro — main contact (Jose 12-14)
   phoneHref: "tel:+19704068934",
-  email: "info@trustdtec.com",
+  email: "pedro@trustdtec.com", // Pedro — main contact (Jose 12-14)
   address: "15690 E. 33rd Avenue, Aurora, CO 80011",
   parentUrl: "https://trustdtec.com",
   linkedinUrl: "https://www.linkedin.com/company/down-to-earth-compliance-llc/",
@@ -19,7 +19,6 @@ export const nav = [
   { label: "Home", href: "/" },
   { label: "Seeding 101", href: "/seeding-101" },
   { label: "Our Guarantee", href: "/guarantee" },
-  { label: "Permit Closeout", href: "/permit-closeout" },
   { label: "About", href: "/about" },
 ];
 

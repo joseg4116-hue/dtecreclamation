@@ -1,6 +1,6 @@
 // POST /api/quote — runs as a Vercel Function (everything else on the site stays static).
 // Validates the quote form, then forwards it — signed with HMAC — to the DTEC home server's quote
-// relay (server/dtec-quote/dtec_quote.py, via Tailscale Funnel), which emails the estimating team
+// relay (server/dtec-quote/dtec_quote.py, via Tailscale Funnel), which emails Pedro
 // from the same Gmail account the WO checker uses. No third-party email service needed.
 // Plan sheets don't pass through here: the browser uploads them straight to Vercel Blob
 // (see /api/plan-upload) and sends only the link, so the 4.5 MB function limit never applies.
