@@ -34,6 +34,7 @@ don't hand out preview URLs.
 - [Claude Code] Phase A home page — `main` — draft shared 2026-11-27, **waiting for team feedback**
 
 ## Done
+- [Claude Code] About page (`/about`, copy in `src/data/about.ts`) copied from trustdtec.com; Pedro Valenzuela, Seeding Manager, replaces Jaime — photo + bio placeholder until Jose sends them. Truck photos and "Blankets" left out; "sole focus" line flagged CONFIRM (2026-12-14)
 - [Claude Code] Contact email is now pedro@trustdtec.com; quote form goes to Pedro only (repo + server copy of install.sh); Permit Closeout page dropped (menu + plan); client logos added to the home page: Coyote Ridge, Brink Constructors, Brinkmann Constructors, W.E. O'Neil (2026-12-14)
 - [Claude Code] Seeding 101 (`/seeding-101`) and Our Guarantee (`/guarantee`) pages built from the 12-14 PDFs, copy as written, in the home page look; copy lives in `src/data/seeding101.ts` + `guarantee.ts`. Main phone site-wide is now Pedro's 970.406.8934 (`src/data/site.ts`). Home page matched to it: "skid steer seeding" replaces "broadcast seeding", heading is now "The mix and the timing". Published to the draft with Jose's OK. Open: home page guarantee/check-in/reseeding wording vs. the new 48-hour terms — Joel to decide (2026-12-14)
 - [Claude Code] New DTEC 30 "Field" logo animation as a skippable intro (`public/dtec-intro.js` + `.mp4`, once per browser session, `?intro` replays; remove the one script line in `Base.astro` to turn it off) and the vector 30-year logo in the header (2026-12-13)
