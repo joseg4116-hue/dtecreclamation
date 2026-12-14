@@ -1,0 +1,128 @@
+---
+// Seeding 101 — copy from the 12-14 wireframe, look from the home page.
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/shared/PageHero.astro";
+import VideoSlot from "../components/shared/VideoSlot.astro";
+import PhotoSlot from "../components/shared/PhotoSlot.astro";
+import ComparisonTable from "../components/shared/ComparisonTable.astro";
+import GrowthTimeline from "../components/shared/GrowthTimeline.astro";
+import Rich from "../components/shared/Rich.astro";
+import QuoteCta from "../components/shared/QuoteCta.astro";
+import GrassDivider from "../components/shared/GrassDivider.astro";
+import { mix } from "../data/home";
+import { site as contact } from "../data/site";
+import { meta, hero, steps, methods, table, seedMix, site, schedule, cta } from "../data/seeding101";
+const seasons = [
+  { ...mix.cool, bar: "border-t-teal" },
+  { ...mix.warm, bar: "border-t-yellow" },
+];
+---
+
+<Base title={meta.title} description={meta.description}>
+  <PageHero {...hero} />
+
+  <nav class="bg-charcoal pb-12 text-white" aria-label="The four steps">
+    <ol class="wrap grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-stagger>
+      {
+        steps.map((s) => (
+          <li class="draw-top lift bg-panel">
+            <a href={`#${s.id}`} class="block h-full p-5 pt-[23px] focus-visible:outline-2 focus-visible:outline-yellow">
+              <span class="eyebrow-dark">Step {s.n}</span>
+              <span class="mt-1 block text-[20px] font-semibold text-white">{s.title}</span>
+              <span class="mt-2 block text-text-subtle">{s.body}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <section id="method" class="bg-light-gray py-16 sm:py-20" aria-labelledby="method-title">
+    <div class="wrap">
+      <h2 id="method-title" class="title-plain" data-reveal>{methods.title}</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-3" data-reveal data-stagger>
+        {
+          methods.cards.map((m) => (
+            <div class="lift flex flex-col bg-white">
+              <VideoSlot slot={m.slot} label={m.label} />
+              <div class="flex grow flex-col p-6">
+                <h3 class="title-card">{m.title}</h3>
+                <p class="mt-2">{m.body}</p>
+                <p class="mt-3 mb-5"><strong class="text-text-dark">Best for:</strong> {m.best}</p>
+                <a href={m.link.href} class="mt-auto font-semibold text-text-dark underline decoration-yellow decoration-2 underline-offset-4 hover:no-underline">{m.link.label} ›</a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20" aria-labelledby="table-title">
+    <div class="wrap">
+      <h2 id="table-title" class="title-plain" data-reveal>{table.title}</h2>
+      <p class="mt-3 mb-8 text-[16px]">{table.sub}</p>
+      <ComparisonTable columns={table.columns} rows={table.rows} />
+    </div>
+  </section>
+
+  <section id="mix" class="border-t border-border bg-white py-16 sm:py-20" aria-labelledby="mix-title">
+    <div class="wrap">
+      <div data-reveal data-stagger>
+        <h2 id="mix-title" class="title-plain">{seedMix.title}</h2>
+        {seedMix.body.map((p) => <p class="mt-3 max-w-3xl text-[16px]">{p}</p>)}
+      </div>
+      <div class="mt-8 grid gap-6 md:grid-cols-2" data-reveal data-stagger>
+        {
+          seasons.map((s) => (
+            <div class={`card lift border border-t-4 border-border ${s.bar}`}>
+              <h3 class="title-card">{s.title}</h3>
+              <p class="mt-2">{s.body}</p>
+              <p class="mt-2 text-text-dark"><strong>e.g.</strong> {s.examples}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mx-auto mt-10 max-w-3xl" data-reveal><VideoSlot slot={seedMix.video.slot} label={seedMix.video.label} /></div>
+    </div>
+  </section>
+
+  <section id="site" class="bg-light-gray py-16 sm:py-20" aria-labelledby="site-title">
+    <div class="wrap grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-10">
+      <div data-reveal="left">
+        <h2 id="site-title" class="title-plain">{site.title}</h2>
+        <p class="mt-3 text-[16px]">{site.body}</p>
+        <ul class="mt-4 list-disc space-y-2 pl-5 text-[15px] marker:text-text-head">
+          {site.points.map((p) => <li><Rich text={p} /></li>)}
+        </ul>
+        <p class="mt-5 text-[15px] font-semibold text-text-dark">
+          <Rich text={site.visit} /> Call <a href={contact.phoneHref} class="underline underline-offset-4">{contact.phone}</a> to set one up.
+        </p>
+      </div>
+      <div data-reveal="right"><PhotoSlot {...site.photo} /></div>
+    </div>
+  </section>
+
+  <section id="schedule" class="bg-white pt-16 pb-10 sm:pt-20" aria-labelledby="schedule-title">
+    <div class="wrap">
+      <div data-reveal data-stagger>
+        <h2 id="schedule-title" class="title-plain">{schedule.title}</h2>
+        <p class="mt-3 max-w-3xl text-[16px]">{schedule.body}</p>
+      </div>
+      <div class="mt-8"><GrowthTimeline title={mix.timeline.title} caption={mix.timeline.caption} confirm={mix.timeline.confirm} /></div>
+      <div class="mt-6 grid gap-6 md:grid-cols-3" data-reveal data-stagger>
+        {
+          mix.cards.map((c) => (
+            <div class="lift bg-light-gray p-6">
+              <h3 class="font-sans text-[17px] font-semibold text-text-head">{c.title}</h3>
+              <p class="mt-2">{c.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <GrassDivider bg="bg-white" />
+  <QuoteCta title={cta} strong={null} />
+</Base>

@@ -7,6 +7,8 @@
 //                            plain text in production. The build lists every one left.
 // {years} is replaced with site.yearsBadge.
 
+import { site } from "./site";
+
 export const hero = {
   // Rewritten 11-27 after studying other reclamation/hydroseeding sites: say what we do and where,
   // name who it's for, then give a quote button + the phone number.
@@ -14,7 +16,7 @@ export const hero = {
   title: ["Seeded, stabilized,", "and off your permit."],
   sub: "Drill seeding, broadcast seeding, hydroseeding and mulch for general contractors, developers and metro districts. We work to your schedule and your plan's spec, and hand you the paperwork the inspector needs to close out.",
   primaryCta: { label: "Get a Site Quote", href: "#quote" },
-  secondaryCta: { label: "Call 303.306.1606", href: "tel:+13033061606" },
+  secondaryCta: { label: `Call ${site.phone}`, href: site.phoneHref },
   proof: [
     "{years} years keeping Colorado sites compliant",
     "Rate & coverage verified",

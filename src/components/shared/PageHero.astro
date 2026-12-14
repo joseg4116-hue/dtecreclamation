@@ -1,0 +1,45 @@
+---
+// Inside-page version of the home hero: charcoal band, Arvo headline, same buttons.
+// Uses public/media/<slot>.jpg behind the text once it exists; until then the home hero's subtle stripe.
+import fs from "node:fs";
+import path from "node:path";
+import Confirm from "./Confirm.astro";
+import { site } from "../../data/site";
+
+interface Props {
+  eyebrow: string;
+  title: string[];
+  sub: string;
+  slot?: string;
+  photoNote?: string;
+}
+const { eyebrow, title, sub, slot, photoNote } = Astro.props;
+const hasPhoto = !!slot && fs.existsSync(path.join(process.cwd(), "public/media", `${slot}.jpg`));
+---
+
+<section class="relative isolate overflow-hidden bg-charcoal text-white">
+  <div class="absolute inset-0 -z-10" aria-hidden="true">
+    {
+      hasPhoto ? (
+        <img src={`/media/${slot}.jpg`} alt="" class="h-full w-full object-cover" fetchpriority="high" />
+      ) : (
+        <div class="h-full w-full bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.035)_0_18px,transparent_18px_36px)]" />
+      )
+    }
+    <div class="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/45 to-charcoal/10"></div>
+  </div>
+  <div class="wrap py-16 sm:py-20 lg:py-24">
+    <p class="hero-rise eyebrow-dark" style="--i:0">
+      {eyebrow}
+      {!hasPhoto && photoNote && <Confirm note={photoNote} />}
+    </p>
+    <h1 class="title-display mt-4 max-w-[820px] text-[34px] leading-[1.12] text-white sm:text-[46px] lg:text-[52px]">
+      {title.map((line, i) => <span class="hero-rise block" style={`--i:${i + 1}`}>{line}</span>)}
+    </h1>
+    <p class="hero-rise mt-6 max-w-2xl text-[16px] leading-relaxed text-white sm:text-[18px]" style={`--i:${title.length + 1}`}>{sub}</p>
+    <div class="hero-rise mt-8 flex flex-col gap-3 sm:flex-row" style={`--i:${title.length + 2}`}>
+      <a href="#quote" class="btn-accent">Get a Site Quote</a>
+      <a href={site.phoneHref} class="btn-dark">Call {site.phone}</a>
+    </div>
+  </div>
+</section>

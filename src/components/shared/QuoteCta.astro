@@ -3,14 +3,21 @@
 import QuoteForm from "./QuoteForm.astro";
 import { quote } from "../../data/home";
 import { site } from "../../data/site";
+
+interface Props {
+  /** Page-specific headline; defaults to the home page copy. */
+  title?: string;
+  strong?: string | null;
+}
+const { title = quote.title, strong = quote.strong } = Astro.props;
 ---
 
 <section id="quote" class="bg-charcoal text-white" aria-labelledby="quote-title">
   <div class="wrap grid items-center gap-10 py-16 sm:py-20 md:grid-cols-2" data-reveal data-stagger>
     <div>
-      <h2 id="quote-title" class="title-display text-[30px] leading-tight text-white sm:text-[40px]">{quote.title}</h2>
+      <h2 id="quote-title" class="title-display text-[30px] leading-tight text-white sm:text-[40px]">{title}</h2>
       <p class="mt-4 text-[16px] text-text-subtle">{quote.body}</p>
-      <p class="mt-4 text-[18px] font-semibold text-white">{quote.strong}</p>
+      {strong && <p class="mt-4 text-[18px] font-semibold text-white">{strong}</p>}
       <p class="mt-4 font-bold text-yellow">
         {quote.jamBefore} <a href={site.phoneHref} class="underline underline-offset-4">{site.phone}</a>
         {quote.jamAfter}

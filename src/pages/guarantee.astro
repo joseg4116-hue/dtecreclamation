@@ -1,0 +1,109 @@
+---
+// Our Guarantee — copy from the 12-14 draft, look from the home page.
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/shared/PageHero.astro";
+import PhotoSlot from "../components/shared/PhotoSlot.astro";
+import Rich from "../components/shared/Rich.astro";
+import Confirm from "../components/shared/Confirm.astro";
+import QuoteCta from "../components/shared/QuoteCta.astro";
+import GrassDivider from "../components/shared/GrassDivider.astro";
+import { meta, hero, plan, promises, packet, terms, whyNot, pricing, cta } from "../data/guarantee";
+---
+
+<Base title={meta.title} description={meta.description}>
+  <PageHero {...hero} />
+
+  <section class="bg-light-gray pt-16 pb-10 sm:pt-20" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="text-center" data-reveal><h2 id="plan-title" class="title-box">{plan.title}</h2></div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2" data-reveal data-stagger>
+        <div class="card lift border-t-4 border-teal">
+          <h3 class="title-card">{plan.design.title}</h3>
+          <p class="mt-2 text-[15px]">{plan.design.before}<a href={plan.design.link.href} class="font-semibold text-text-dark underline underline-offset-2">{plan.design.link.label}</a>{plan.design.after}</p>
+        </div>
+        <div class="card lift border-t-4 border-yellow">
+          <h3 class="title-card">{plan.build.title}</h3>
+          <p class="mt-2 text-[15px]">{plan.build.body}</p>
+        </div>
+      </div>
+      <p class="mt-10 text-center font-sans text-[22px] leading-snug font-light text-text-dark sm:text-[28px]" data-read>{plan.line}</p>
+    </div>
+  </section>
+  <GrassDivider />
+
+  <section class="bg-charcoal py-16 text-white sm:py-20" aria-labelledby="promises-title">
+    <div class="wrap">
+      <div data-reveal data-stagger>
+        <h2 id="promises-title" class="title-display text-[30px] leading-tight text-white sm:text-[40px]">{promises.title}</h2>
+        <p class="mt-4 max-w-2xl text-[16px] text-text-subtle">{promises.sub}</p>
+      </div>
+      <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal data-stagger>
+        {
+          promises.cards.map((c) => (
+            <li class="draw-top lift flex flex-col bg-panel p-5 pt-[23px]">
+              <span class="font-heading text-[34px] font-bold text-yellow" aria-hidden="true">{c.n}</span>
+              <h3 class="mt-1 font-sans text-[20px] font-semibold text-white">{c.title}</h3>
+              <p class="mt-2 mb-4 text-text-subtle">{c.body}</p>
+              <p class="mt-auto border-t border-white/15 pt-3 text-white/90"><strong class="text-yellow">Proof:</strong> <Rich text={c.proof} /></p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="packet" class="bg-white py-16 sm:py-20" aria-labelledby="packet-title">
+    <div class="wrap grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-10">
+      <div data-reveal="left">
+        <h2 id="packet-title" class="title-display text-[28px] leading-tight sm:text-[36px]">{packet.title}</h2>
+        <p class="mt-4 text-[16px]">{packet.body}</p>
+        <ul class="mt-4 space-y-1.5 text-[15px] text-text-dark">
+          {packet.items.map((i) => <li><span class="mr-1 font-bold" aria-hidden="true">✓</span> {i}</li>)}
+        </ul>
+        {packet.sample.href ? <a href={packet.sample.href} class="btn-dark mt-6">{packet.sample.label}</a> : <p class="mt-5"><Confirm note={packet.sample.note} /></p>}
+      </div>
+      <div data-reveal="right"><PhotoSlot {...packet.photo} /></div>
+    </div>
+  </section>
+
+  <section class="bg-light-gray py-16 sm:py-20" aria-label="What the guarantee covers">
+    <div class="wrap">
+      <div class="grid gap-6 md:grid-cols-2" data-reveal data-stagger>
+        {
+          terms.map((t, i) => (
+            <div class={`card lift border-t-4 ${i === 0 ? "border-yellow" : "border-slate"}`}>
+              <h2 class="title-card">{t.title}</h2>
+              <p class="mt-3 text-[15px]"><Rich text={t.body} /></p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-6 bg-white p-6 sm:p-10" data-reveal>
+        <h2 class="title-plain max-w-2xl">{whyNot.title}</h2>
+        <ol class="mt-5 max-w-3xl list-decimal space-y-4 pl-5 text-[15px] marker:font-bold marker:text-text-head">
+          {whyNot.points.map((p) => <li>{p}</li>)}
+        </ol>
+        <p class="mt-6 max-w-3xl border-l-[3px] border-yellow pl-4 text-[17px] font-semibold text-text-dark">{whyNot.close}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white pt-16 pb-10 sm:pt-20" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <h2 id="pricing-title" class="title-plain" data-reveal>{pricing.title}</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-3" data-reveal data-stagger>
+        {
+          pricing.columns.map((c) => (
+            <div class="border-l-[3px] border-yellow pl-4">
+              <h3 class="title-card">{c.title}</h3>
+              <p class="mt-1">{c.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <GrassDivider bg="bg-white" />
+  <QuoteCta title={cta} strong={null} />
+</Base>

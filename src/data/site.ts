@@ -4,8 +4,8 @@ export const site = {
   yearsBadge: 30, // Joel asked for the 30-year logo — used everywhere the years appear
   name: "DTEC Reclamation",
   company: "Down to Earth Compliance, LLC",
-  phone: "303.306.1606",
-  phoneHref: "tel:+13033061606",
+  phone: "970.406.8934", // Pedro — main contact (Jose 12-14)
+  phoneHref: "tel:+19704068934",
   email: "info@trustdtec.com",
   address: "15690 E. 33rd Avenue, Aurora, CO 80011",
   parentUrl: "https://trustdtec.com",

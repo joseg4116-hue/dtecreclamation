@@ -52,7 +52,7 @@ Replaces the Formspree recommendation in docs/codex/form-research.md.
 - `src/pages/api/plan-upload.ts` — browser uploads the plan sheet straight to Vercel Blob
   (PDF/PNG/JPG ≤ 25 MB, random unguessable URL); the email carries the link.
 - Vercel env: QUOTE_RELAY_URL, QUOTE_RELAY_SECRET, BLOB_READ_WRITE_TOKEN, PUBLIC_QUOTE_LIVE.
-- Trade-off: if the home server is off, quotes fail (visitor is told to call 303.306.1606).
+- Trade-off: if the home server is off, quotes fail (visitor is told to call the number in `src/data/site.ts`).
 
 ## Site map
 | Route | Page | Phase |
