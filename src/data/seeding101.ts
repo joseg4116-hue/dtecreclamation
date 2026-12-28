@@ -45,7 +45,7 @@ export const methods = {
       title: "Hydroseeding",
       slot: "hydroseed-slope",
       label: "▶ VIDEO: hydroseeder spraying a slope",
-      body: "Seed, mulch, tackifier and water mixed in a tank and sprayed on. Fast, even coverage.",
+      body: "Seed, mulch, tackifier and water, mixed in a tank and sprayed on per your spec. Fast, even coverage.",
       best: "steep slopes, pond banks, spots equipment can't reach.",
       link: { label: "More on hydroseeding", href: "/seeding-101#hydroseeding" },
     },

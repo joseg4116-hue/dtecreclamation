@@ -34,7 +34,7 @@ don't hand out preview URLs.
 - [Claude Code] Phase A home page — `main` — draft shared 2026-11-27, **waiting for team feedback**
 
 ## Done
-- [Claude Code + Codex + Grok] Drill, skid steer and hydroseeding info, now animated pop-ups on `/seeding-101` instead of pages (Jose): `Popup.astro` (shared, also used by native mixes), `PopScene.astro` (animated scenes), `MethodPopup.astro`, copy `src/data/methodPages.ts`. Codex researched (`docs/codex/method-pages.md`), Grok listed contractor questions. **Pedro to answer:** hydroseed in one pass or two? Seeding 101 describes one tank mix; CDOT and MHFD want separate passes (2026-12-27)
+- [Claude Code + Codex + Grok] Drill, skid steer and hydroseeding info, now animated pop-ups on `/seeding-101` instead of pages (Jose): `Popup.astro` (shared, also used by native mixes), `PopScene.astro` (animated scenes), `MethodPopup.astro`, copy `src/data/methodPages.ts`. Codex researched (`docs/codex/method-pages.md`), Grok listed contractor questions. Hydroseed passes: Jose says "we seed per spec" (one pass or two, whatever the spec calls for) (2026-12-27)
 - [Claude Code] Quote form LIVE, emails Pedro (Jose's OK), sent from Jose's Gmail through the home server; no test was sent to Pedro. Home: 48-hour limit added to 'at our cost'; '1–3 growing seasons' in both Finish Line places (2026-12-27)
 - [Codex + Grok] Final check of the 12-27 edits. Fixed by Claude Code: too-fast submits no longer get a fake success, no-JavaScript note on the form, browser Back closes the pop-up. (2026-12-27)
 - [Codex] Native mixes research, `docs/codex/native-mixes.md`; checked and edited by Claude Code into `src/data/nativeMixes.ts` (2026-12-27)

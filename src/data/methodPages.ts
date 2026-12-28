@@ -83,10 +83,10 @@ export const methodPages = {
       { title: "Prep the surface", body: "The surface should be rough and firm, but not packed hard." },
       { title: "Mix the tank", body: "Seed, water and tackifier, which helps it all stick to the slope." },
       { title: "Spray the slope", body: "Most of it goes on from a turret. Hose work touches up the hard-to-reach areas." },
-      { title: "Cover with mulch", body: "Hydromulch protects the seed while it waits for moisture. [[ |Pedro: do we spray seed and mulch in one pass or two?]]" },
+      { title: "Cover with mulch", body: "Hydromulch protects the seed while it waits for moisture. One pass or two, we follow your spec." },
     ],
     know: [
-      "Check your spec for separate passes. CDOT treats seeding and hydromulching as separate steps, because seed sprayed with the mulch can hang up in it and sprout poorly. MHFD also asks for separate passes when practical.",
+      "We seed per spec, so check what yours says about passes. CDOT treats seeding and hydromulching as separate steps, because seed sprayed with the mulch can hang up in it and sprout poorly. MHFD also asks for separate passes when practical.",
       "Where a plan calls for drilling, MHFD allows hydroseeding instead only on slopes steeper than 3:1 or where access is limited.",
       "Some jurisdictions don't allow hydroseeding or hydromulching, so check before you plan on it (MHFD).",
       "It has the highest cost per acre of the three, so many sites drill the flat ground and hydroseed only the slopes.",
