@@ -24,7 +24,7 @@ export const plan = {
     title: "2 · We build it by the book",
     body: "Once the plan is agreed, our guarantee is simple: we build exactly what's in it. No swapped seed, no thinned rates, no skimped mulch, no shortcuts that put your closeout at risk.",
   },
-  line: "The planning is where we're flexible. The building is where we're not.",
+  line: "The planning is where we're flexible. The planting is where we're not.",
 };
 
 export const promises = {
@@ -34,7 +34,7 @@ export const promises = {
     { n: "01", title: "Right seed", body: "The exact mix on your plan or spec.", proof: "seed tags photographed and handed over." },
     { n: "02", title: "Right rate", body: "Pounds of seed per acre that match the spec. No thinning the mix.", proof: "rate log of seed used against acres seeded." },
     { n: "03", title: "Right coverage", body: "Straw or hydromulch at the spec rate, across the whole site.", proof: "coverage photos taken across the site." },
-    { n: "04", title: "Right acres", body: "You're billed for measured acreage, not a guess.", proof: "[[acreage map|Drone or GPS?]]." },
+    { n: "04", title: "Right acres", body: "You're billed for measured acreage, not a guess.", proof: "acreage map." },
   ],
 };
 
@@ -54,7 +54,7 @@ export const terms = [
   },
   {
     title: "What we don't guarantee — and why",
-    body: "Native grass growth depends on adequate rain and moderate temperatures, which are out of our control. Natives grow on their own schedule, and a good stand can take [[1–3 growing seasons|Confirm establishment timeframe]]. What we do promise is that everything going into the ground is right, so the seed is ready when conditions are.",
+    body: "Native grass growth depends on adequate rain and moderate temperatures, which are out of our control. Natives grow on their own schedule, and a good stand can take 1–3 growing seasons. What we do promise is that everything going into the ground is right, so the seed is ready when conditions are.",
   },
 ];
 

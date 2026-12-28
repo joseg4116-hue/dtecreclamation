@@ -85,7 +85,7 @@ export const site = {
     "**Assessing compaction, obstacles, and access:** compacted ground needs ripping before roots can get in, and access decides which equipment we bring.",
     "**Proposing soil amendments for consideration:** only when the soil test shows they'll pay off.",
   ],
-  visit: "The site visit is [[free|Free, or included with your quote?]].",
+  visit: "The site visit is free.",
   photo: { slot: "soil-sample", label: "PHOTO: crew member pulling a soil sample on site", alt: "Crew member pulling a soil sample on site" },
 };
 

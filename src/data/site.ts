@@ -10,7 +10,6 @@ export const site = {
   address: "15690 E. 33rd Avenue, Aurora, CO 80011",
   parentUrl: "https://trustdtec.com",
   linkedinUrl: "https://www.linkedin.com/company/down-to-earth-compliance-llc/",
-  careersUrl: "https://trustdtec.com/aplica/",
   description:
     "DTEC Reclamation seeds, mulches and hydroseeds Colorado construction sites to spec — with a closeout proof packet you can hand to the inspector.",
 };
@@ -32,9 +31,8 @@ export const footer = {
   quickLinks: [
     { label: "Seeding 101", href: "/seeding-101", lang: undefined },
     { label: "Our Guarantee", href: "/guarantee", lang: undefined },
-    { label: "Native Mixes", href: "/native-mixes", lang: undefined },
+    { label: "Native Mixes", href: "/#native-mixes", lang: undefined },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/down-to-earth-compliance-llc/", lang: undefined },
-    { label: "Aplica ya", href: "https://trustdtec.com/aplica/", lang: "es" },
   ],
   crossLink: {
     text: "Need erosion control or BMP services?",

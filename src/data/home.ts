@@ -13,7 +13,7 @@ export const hero = {
   // Rewritten 11-27 after studying other reclamation/hydroseeding sites: say what we do and where,
   // name who it's for, then give a quote button + the phone number.
   eyebrow: "DTEC Reclamation · Seeding & revegetation across Colorado",
-  title: ["Seeded, stabilized,", "and off your permit."],
+  title: ["Seeded, stabilized", "and inspector approved."],
   sub: "Drill seeding, skid steer seeding, hydroseeding and mulch for general contractors, developers and metro districts. We work to your schedule and your plan's spec, and hand you the paperwork the inspector needs to close out.",
   primaryCta: { label: "Get a Site Quote", href: "#quote" },
   secondaryCta: { label: `Call ${site.phone}`, href: site.phoneHref },
@@ -29,7 +29,7 @@ export const hero = {
 };
 
 export const pain = {
-  title: "Every month your site isn't green costs you.",
+  title: "Open permits cost you money.",
   body: "Bare dirt keeps your stormwater permit open, keeps the inspector coming back, and keeps the BMP maintenance bills rolling in. Seeding done right is how you get out.",
   cards: [
     { title: "Stabilize the site", body: "Roots hold soil. Mulch holds seed until roots take over." },
@@ -46,11 +46,10 @@ export const guarantee = {
     { n: "01", title: "Right seed", body: "The exact mix on your plan or spec. Seed tags photographed and handed over." },
     { n: "02", title: "Right rate", body: "Pounds of seed per acre logged against the spec — no thinning the mix." },
     { n: "03", title: "Right coverage", body: "Straw or hydromulch at spec rate, photo-documented across the site." },
-    { n: "04", title: "Right acres", body: "You're billed for measured acreage [[drone/GPS map|Confirm acreage method]], not a guess." },
+    { n: "04", title: "Right acres", body: "You're billed for measured acreage, not a guess." },
   ],
   packet:
     "Every job ends with a **Closeout Proof Packet**: seed tags, rate log, coverage photos and an acreage map. If anything doesn't match spec, we fix it at our cost.",
-  packetConfirm: "Confirm final guarantee terms (Joel sign-off)",
   packetCta: { label: "See a sample packet", href: "/guarantee#packet" },
 };
 
@@ -67,11 +66,9 @@ export const mix = {
     body: "Green up late, then grow through the summer heat.",
     examples: "blue grama, buffalograss, sideoats grama, switchgrass",
   },
-  colorConfirm: "Cool-season color (teal, from trustdtec.com) — not in the training app palette",
   timeline: {
     title: "Natives grow on their own schedule. We seed on yours.",
     caption: "Typical growth periods, for illustration.",
-    confirm: "Confirm growth bars with seed supplier",
   },
   cards: [
     { title: "Seed goes in as soon as possible", body: "We work with your construction schedule and site access, not the calendar. When the ground is ready, we're there." },
@@ -83,7 +80,7 @@ export const mix = {
 export const natives = {
   quote: "“We seed what's on the plan — or help you pick a mix if there isn't one.”",
   body: "Municipalities, MHFD and metro districts call out native mixes because they handle our dry climate, need little water once established, and hold soil long-term. We know the local specs and the plan reviewers.",
-  link: { label: "Read: native mixes & agency specs →", href: "/native-mixes" },
+  cta: "Native mixes & agency specs", // opens the pop-up (copy in nativeMixes.ts)
 };
 
 export const finish = {
@@ -93,15 +90,15 @@ export const finish = {
     label: "▶ VIDEO: Pedro on site — “What ‘established’ looks like (and what it doesn't)” · 60–90 sec, captioned",
     slot: "pedro-established",
   },
-  lead: "Seed goes down in a day. Roots take a season or two. We stay with it until the inspector signs off.",
-  body: "Your permit closes when vegetation is established — not when seed goes down. Natives are slow; a good stand can take [[1–3 growing seasons|Confirm establishment timeframe]]. Here's how we get you there:",
+  lead: "Seed goes down in a day. Roots take a season or two. We're a call away until the inspector signs off.",
+  body: "Your permit closes when vegetation is established — not when seed goes down. Natives are slow; a good stand can take 1–3 growing seasons. Here's how we get you there:",
   steps: [
     "Seed and mulch to spec (with proof packet)",
-    "Check-ins through the growing season [[ |Confirm check-in terms]]",
-    "Spot reseeding where needed [[ |Confirm spot-reseeding terms]]",
+    "Check-ins available on request",
+    "Repairs for damage caused by extreme weather, quoted separately",
     "Closeout photos and documentation for the inspector",
   ],
-  target: "Typical target: [[70%|Confirm cover target]] of pre-disturbance cover — confirm against your permit.",
+  target: "Typical target: 70% of pre-disturbance cover — confirm against your permit.",
 };
 
 export const audience = {
@@ -117,6 +114,8 @@ export const audience = {
     { name: "Brink Constructors", logo: "brink.png", size: "w-[150px]" },
     { name: "Brinkmann Constructors", logo: "brinkmann.png", size: "w-[190px]" },
     { name: "W.E. O'Neil Construction", logo: "we-oneil.png", size: "w-[165px]" },
+    { name: "Crossland Construction", logo: "crossland.png", size: "w-[170px]" }, // Jose 12-27
+    { name: "Lennar Homes", logo: "lennar.png", size: "w-[160px]" }, // Jose 12-27
   ],
   certsTitle: "Trust DTEC", // same block as trustdtec.com
   certsBody:
@@ -142,7 +141,7 @@ export const quote = {
   title: "Ready to get your site green and your permit closed?",
   body: "Send us your plan sheet or site address. You'll get a line-item quote with method, mix, mulch and measured acreage.",
   strong: "Your schedule sets the start date. We'll handle the rest.",
-  jamBefore: "In a jam? Call",
+  jamBefore: "Ready to grow? Call",
   jamAfter: "— we can help.",
   form: {
     name: "Name",

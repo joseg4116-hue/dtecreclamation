@@ -1,7 +1,6 @@
 ---
 // Full-bleed charcoal band (trustdtec.com dark section). Numbers in yellow Arvo.
 import Rich from "../shared/Rich.astro";
-import Confirm from "../shared/Confirm.astro";
 import { guarantee as g } from "../../data/home";
 ---
 
@@ -32,7 +31,6 @@ import { guarantee as g } from "../../data/home";
     <div class="mt-10 flex flex-col gap-4 border-t border-white/15 pt-6 md:flex-row md:items-center md:justify-between" data-reveal>
       <p class="max-w-3xl text-white/90">
         <Rich text={g.packet} />
-        <Confirm note={g.packetConfirm} />
       </p>
       <a href={g.packetCta.href} class="btn-accent shrink-0">{g.packetCta.label}</a>
     </div>

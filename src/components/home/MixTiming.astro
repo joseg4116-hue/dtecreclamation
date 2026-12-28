@@ -1,5 +1,4 @@
 ---
-import Confirm from "../shared/Confirm.astro";
 import GrowthTimeline from "../shared/GrowthTimeline.astro";
 import { mix } from "../../data/home";
 const seasons = [
@@ -19,11 +18,10 @@ const seasons = [
 
     <div class="mt-8 grid gap-6 md:grid-cols-2" data-reveal data-stagger>
       {
-        seasons.map((s, i) => (
+        seasons.map((s) => (
           <div class={`card lift border border-t-4 border-border ${s.bar}`}>
             <h3 class="title-card">
               {s.title}
-              {i === 0 && <Confirm note={mix.colorConfirm} />}
             </h3>
             <p class="mt-2">{s.body}</p>
             <p class="mt-2 text-text-dark"><strong>e.g.</strong> {s.examples}</p>
@@ -33,7 +31,7 @@ const seasons = [
     </div>
 
     <div class="mt-6">
-      <GrowthTimeline title={mix.timeline.title} caption={mix.timeline.caption} confirm={mix.timeline.confirm} />
+      <GrowthTimeline title={mix.timeline.title} caption={mix.timeline.caption} />
     </div>
 
     <div class="mt-6 grid gap-6 md:grid-cols-3" data-reveal data-stagger>
