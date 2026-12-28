@@ -1,12 +1,11 @@
-// COPY for /drill-seeding, /skid-steer-seeding and /hydroseeding (12-27).
-// What DTEC does comes from Seeding 101 (Jose). "Good to know" facts come from the agency documents linked on
-// each page; research notes are in docs/codex/method-pages.md. Pedro still needs to review all three.
+// COPY for the three seeding method pop-ups on /seeding-101 (12-27).
+// What DTEC does comes from Seeding 101 (Jose). "Good to know" facts come from the agency documents linked in
+// each pop-up; research notes are in docs/codex/method-pages.md. Pedro still needs to review all three.
 // Slope, access, cost and "best for" are pulled from seeding101.ts. Markers (**bold**, [[text|note]]) work as in home.ts.
 
 export type MethodKey = "drill" | "skidSteer" | "hydro";
 
 export const labels = {
-  glance: "At a glance",
   best: "Best for",
   slope: "Slope",
   access: "Equipment",
@@ -15,8 +14,8 @@ export const labels = {
   know: "Good to know",
   sources: "Sources:",
   ready: "Have this ready for a faster quote",
-  other: "Not sure this is the one?",
-  compare: { title: "Compare all three", body: "Slope, access and cost, side by side.", link: "Back to Seeding 101" },
+  other: "Not the right fit?",
+  cta: "Get a Site Quote",
 };
 
 const MHFD = { label: "MHFD seeding (EC-2)", href: "https://www.mhfd.org/files/97ce63ceb/38_EC-02%2BTemporary%2Band%2BPermanent%2BSeeding.pdf" };
@@ -29,12 +28,11 @@ const table = "The seed table, if your plan has one. If not, we can help you pic
 export const methodPages = {
   drill: {
     index: 0, // position in the Seeding 101 cards and table
-    meta: { title: "Tractor Drill Seeding", description: "Tractor drill seeding for Colorado sites from 2 to 200 acres: how it works, where it fits and what to have ready for a quote." },
-    hero: {
-      eyebrow: "Seeding methods · Tractor drill",
-      title: ["Big, open ground?", "Drill it."],
-      sub: "A tractor-pulled drill places seed in rows at the right depth, with the best seed-to-soil contact and our lowest cost per acre.",
-    },
+    id: "drill-seeding", // opens at /seeding-101#drill-seeding
+    name: "Tractor drill",
+    eyebrow: "Tractor drill",
+    title: "Big, open ground? Drill it.",
+    sub: "A tractor-pulled drill places seed in rows at the right depth, with the best seed-to-soil contact and our lowest cost per acre.",
     steps: [
       { title: "Loosen the ground", body: "A ripper breaks up compacted soil so roots can get in." },
       { title: "Drill the seed", body: "The drill sets seed at the right depth, in rows." },
@@ -50,16 +48,14 @@ export const methodPages = {
     ],
     ready: [plan, table, "Acreage and the steepest slopes.", "A way in for a tractor and for straw delivery.", "Known rocky or compacted areas.", "The date other trades and stored materials will be off the area."],
     sources: [CDOT_DESIGN, CDOT_BUILD, MHFD],
-    cta: "Got acres to seed? Send us the plan.",
   },
   skidSteer: {
     index: 1,
-    meta: { title: "Skid Steer Drill Seeding", description: "Skid steer drill seeding for Colorado sites under two acres, odd shapes and multiple small areas: how it works and what to have ready." },
-    hero: {
-      eyebrow: "Seeding methods · Skid steer drill",
-      title: ["Small or odd-shaped site?", "Same process, smaller machine."],
-      sub: "A skid steer with specialized attachments does the same job as the tractor, with lighter equipment that's easier to maneuver.",
-    },
+    id: "skid-steer-seeding", // opens at /seeding-101#skid-steer-seeding
+    name: "Skid steer drill",
+    eyebrow: "Skid steer drill",
+    title: "Small or odd-shaped site? Same process, smaller machine.",
+    sub: "A skid steer with specialized attachments does the same job as the tractor, with lighter equipment that's easier to maneuver.",
     steps: [
       { title: "One trailer in", body: "The drill, ripper, mulcher and crimper all arrive on one trailer." },
       { title: "Loosen the ground", body: "A smaller ripper breaks up compacted soil so roots can get in." },
@@ -75,16 +71,14 @@ export const methodPages = {
     ],
     ready: [plan, table, "The size of each area, even if it's rough.", "Gate widths and tight spots.", "Known rocky or compacted areas.", "The date other trades and stored materials will be off each area."],
     sources: [CDOT_DESIGN, CDOT_BUILD, MHFD],
-    cta: "Small areas to finish? Send us the plan.",
   },
   hydro: {
     index: 2,
-    meta: { title: "Hydroseeding", description: "Hydroseeding for steep slopes, pond banks and hard-to-reach areas in Colorado: how it works, what agencies ask for and what to have ready." },
-    hero: {
-      eyebrow: "Seeding methods · Hydroseeding",
-      title: ["Too steep to drill?", "Spray it."],
-      sub: "Seed is mixed with water in a tank and sprayed on. It gives fast, even coverage on steep slopes, pond banks and spots equipment can't reach.",
-    },
+    id: "hydroseeding", // opens at /seeding-101#hydroseeding
+    name: "Hydroseeding",
+    eyebrow: "Hydroseeding",
+    title: "Too steep to drill? Spray it.",
+    sub: "Seed is mixed with water in a tank and sprayed on. It gives fast, even coverage on steep slopes, pond banks and spots equipment can't reach.",
     steps: [
       { title: "Prep the surface", body: "The surface should be rough and firm, but not packed hard." },
       { title: "Mix the tank", body: "Seed, water and tackifier, which helps it all stick to the slope." },
@@ -100,6 +94,5 @@ export const methodPages = {
     ],
     ready: [plan, table, "Slope steepness and length.", "How close a truck can get to the slope.", "Whether there's water on site we can use.", "Any local rules on hydroseeding in your permit or plan notes."],
     sources: [CDOT_BUILD, MHFD],
-    cta: "Slopes to cover? Send us the plan.",
   },
 };

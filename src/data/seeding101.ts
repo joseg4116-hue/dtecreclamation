@@ -31,7 +31,7 @@ export const methods = {
       label: "▶ VIDEO: drill making a pass (10–15 sec loop)",
       body: "A tractor-pulled drill places seed at the right depth, in rows. Best seed-to-soil contact.",
       best: "sites from two to 200 acres. Flat ground or slopes up to 3:1, open areas.",
-      link: { label: "More on drill seeding", href: "/drill-seeding" },
+      link: { label: "More on drill seeding", href: "/seeding-101#drill-seeding" },
     },
     {
       title: "Drill Seeding: Skid Steer",
@@ -39,7 +39,7 @@ export const methods = {
       label: "▶ VIDEO / PHOTO: skid steer seeding a small area",
       body: "A skid steer uses specialized attachments to duplicate the tractor seeding process, but with lighter and more maneuverable equipment.",
       best: "sites under two acres, or sites with awkward shapes or multiple small areas.",
-      link: { label: "More on skid steer seeding", href: "/skid-steer-seeding" },
+      link: { label: "More on skid steer seeding", href: "/seeding-101#skid-steer-seeding" },
     },
     {
       title: "Hydroseeding",
@@ -47,7 +47,7 @@ export const methods = {
       label: "▶ VIDEO: hydroseeder spraying a slope",
       body: "Seed, mulch, tackifier and water mixed in a tank and sprayed on. Fast, even coverage.",
       best: "steep slopes, pond banks, spots equipment can't reach.",
-      link: { label: "More on hydroseeding", href: "/hydroseeding" },
+      link: { label: "More on hydroseeding", href: "/seeding-101#hydroseeding" },
     },
   ],
 };

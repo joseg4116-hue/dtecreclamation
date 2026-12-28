@@ -58,8 +58,8 @@ Replaces the Formspree recommendation in docs/codex/form-research.md.
 | Route | Page | Phase |
 |---|---|---|
 | `/` | Home (wireframe) | A |
-| `/seeding-101` (+ `/drill-seeding`, `/hydroseeding`, `/broadcast-seeding`) | Methods hub + details | B |
-| `/native-mixes` | Native mixes & agency specs | B |
+| `/seeding-101` (pop-ups: `#drill-seeding`, `#skid-steer-seeding`, `#hydroseeding`) | Methods hub + details | B |
+| `/#native-mixes` (pop-up) | Native mixes & agency specs | B |
 | `/guarantee` | Guarantee + sample proof packet (`#packet`) | B |
 | `/about`, `/quote` | Team / standalone quote form | C |
 

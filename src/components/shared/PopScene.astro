@@ -1,0 +1,142 @@
+---
+// Animated strip at the top of each pop-up. Plays each time the pop-up opens, then settles into a slow sway.
+//   drill / skidSteer: the machine drives across and grass comes up behind it
+//   hydro: a truck sprays a slope and the slope fills in
+//   native: a stand of mixed native grasses grows
+// Decorative only. Without motion it shows the finished scene. Colors are the site tokens.
+export type Scene = "drill" | "skidSteer" | "hydro" | "native";
+interface Props { scene: Scene }
+const { scene } = Astro.props;
+
+const W = 860, H = 96, GROUND = 80, DRIVE = 5.5; // DRIVE = seconds for a machine to cross
+let seed = { drill: 11, skidSteer: 23, hydro: 37, native: 53 }[scene];
+const rand = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+// Hydro: flat pad on the left, slope rising to the right
+const groundAt = (x: number) => (scene === "hydro" && x > 370 ? GROUND - Math.min(46, ((x - 370) / 300) * 46) : GROUND);
+// Grass greens are mixed from the brand teal + yellow, plus straw yellow, so they look natural but stay on palette
+const green = "color-mix(in srgb, var(--color-teal) 38%, var(--color-yellow))";
+const colors = [green, `color-mix(in srgb, ${green} 72%, var(--color-charcoal))`, green, "color-mix(in srgb, var(--color-teal) 60%, var(--color-yellow))", "var(--color-yellow)"];
+
+type Blade = { d: string; fill: string; delay: number; seedHead?: [number, number] };
+const clumps: Blade[][] = Array.from({ length: 7 }, () => []);
+const native = scene === "native";
+let n = 0;
+for (let x = scene === "hydro" ? 384 : 4; x < W; x += (native ? 6 : 9) + rand() * (native ? 6 : 5)) {
+  const y = groundAt(x) + 2;
+  const h = native ? 16 + rand() * 46 : 9 + rand() * 13;
+  const lean = (rand() - 0.5) * h * 0.5, w = 1.3 + rand() * 1.1;
+  const tx = x + lean, ty = y - h;
+  const delay = native ? 0.25 + rand() * 1.5
+    : scene === "hydro" ? 1.1 + ((x - 384) / 476) * 2.6 + rand() * 0.5
+    : ((x + 175) / (W + 350)) * DRIVE + 0.35 + rand() * 0.5;
+  clumps[n++ % clumps.length].push({
+    d: `M${(x - w).toFixed(1)} ${y.toFixed(1)}Q${(x + lean * 0.2).toFixed(1)} ${(y - h * 0.5).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(x + lean * 0.2 + w).toFixed(1)} ${(y - h * 0.45).toFixed(1)} ${(x + w).toFixed(1)} ${y.toFixed(1)}Z`,
+    fill: colors[Math.floor(rand() * colors.length)],
+    delay,
+    seedHead: native && h > 40 && rand() > 0.35 ? [tx, ty] : undefined,
+  });
+}
+const groundPath = scene === "hydro" ? `M0 ${GROUND}H370L670 ${GROUND - 46}H${W}V${H}H0Z` : `M0 ${GROUND}H${W}V${H}H0Z`;
+---
+
+<svg class={`scene scene-${scene}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle class="sun" cx="560" cy="58" r="28" fill="var(--color-yellow)" opacity="0.6" />
+  <path d={`M0 ${H}V66Q120 40 250 60T520 52T${W} 48V${H}Z`} fill="color-mix(in srgb, var(--color-slate) 24%, var(--color-charcoal))" />
+  <path d={groundPath} fill="var(--color-panel)" />
+  <path d={scene === "hydro" ? `M0 ${GROUND}H370L670 ${GROUND - 46}H${W}` : `M0 ${GROUND}H${W}`} fill="none" stroke="var(--color-slate)" stroke-width="1.5" opacity="0.7" />
+
+  {clumps.map((c, i) => (
+    <g class="sway" style={`--s:${(4.2 + i * 0.45).toFixed(2)}s;--o:${(-i * 0.7).toFixed(1)}s`}>
+      {c.map((b) => (
+        <g class="sprout" style={`--d:${b.delay.toFixed(2)}s`}>
+          <path d={b.d} fill={b.fill} />
+          {b.seedHead && <ellipse cx={b.seedHead[0]} cy={b.seedHead[1]} rx="1.7" ry="4.6" fill="var(--color-yellow)" />}
+        </g>
+      ))}
+    </g>
+  ))}
+
+  {scene === "drill" && (
+    <g class="drive">
+      <g class="bounce">
+        {/* drill, pulled behind */}
+        <path d="M44 64H18" stroke="var(--color-text-subtle)" stroke-width="3" />
+        <path d="M-24 48H20L16 62H-20Z" fill="var(--color-slate)" />
+        {[-17, -7, 3, 13].map((x) => <><path d={`M${x} 60V72`} stroke="var(--color-text-subtle)" stroke-width="1.5" /><circle cx={x} cy="75" r="5" fill="var(--color-text-subtle)" /></>)}
+        {/* tractor */}
+        <path d="M48 66V32H74L80 50H112Q116 50 116 55V68H48Z" fill="var(--color-yellow)" />
+        <path d="M53 36H71L76 50H53Z" fill="var(--color-charcoal)" opacity="0.75" />
+        <path d="M100 50V34" stroke="var(--color-text-subtle)" stroke-width="3" />
+      </g>
+      <g class="wheel"><circle cx="56" cy="64" r="16" fill="#171412" /><circle cx="56" cy="64" r="7" fill="var(--color-yellow)" /><path d="M56 50V78M42 64H70" stroke="var(--color-slate)" stroke-width="1.5" /></g>
+      <g class="wheel"><circle cx="105" cy="70" r="10" fill="#171412" /><circle cx="105" cy="70" r="4" fill="var(--color-yellow)" /><path d="M105 61V79M96 70H114" stroke="var(--color-slate)" stroke-width="1.5" /></g>
+    </g>
+  )}
+
+  {scene === "skidSteer" && (
+    <g class="drive">
+      <g class="bounce">
+        <path d="M22 66V42H34V30H62V50L72 58V68H22Z" fill="var(--color-yellow)" />
+        <path d="M38 34H58V52H38Z" fill="var(--color-charcoal)" opacity="0.75" />
+        <path d="M26 44L62 44L88 62" fill="none" stroke="var(--color-text-subtle)" stroke-width="4" stroke-linejoin="round" />
+        {/* drill attachment */}
+        <path d="M84 52H114L111 66H87Z" fill="var(--color-slate)" />
+        {[91, 99, 107].map((x) => <circle cx={x} cy="74" r="5.5" fill="var(--color-text-subtle)" />)}
+      </g>
+      {[32, 60].map((x) => <g class="wheel"><circle cx={x} cy="69" r="11" fill="#171412" /><circle cx={x} cy="69" r="4.5" fill="var(--color-yellow)" /><path d={`M${x} 59V79M${x - 10} 69H${x + 10}`} stroke="var(--color-slate)" stroke-width="1.5" /></g>)}
+    </g>
+  )}
+
+  {scene === "hydro" && (
+    <>
+      <g class="spray" fill="none" stroke="var(--color-light-gray)" stroke-linecap="round">
+        <path d="M340 34Q400 4 470 62" stroke-width="2.6" />
+        <path d="M340 34Q430 -14 545 50" stroke-width="2.4" />
+        <path d="M340 34Q460 -28 630 38" stroke-width="2.2" />
+      </g>
+      <g class="bounce">
+        <path d="M262 44Q262 38 268 38H326Q332 38 332 44V64H262Z" fill="var(--color-slate)" />
+        <path d="M280 38V64M298 38V64M316 38V64" stroke="var(--color-charcoal)" stroke-width="1" opacity="0.5" />
+        <path d="M322 38V33L340 34" fill="none" stroke="var(--color-text-subtle)" stroke-width="4" stroke-linecap="round" />
+        <path d="M336 46H352L362 57V68H258V64H336Z" fill="var(--color-yellow)" />
+        <path d="M341 49H350L357 57H341Z" fill="var(--color-charcoal)" opacity="0.75" />
+      </g>
+      {[276, 296, 348].map((x) => <><circle cx={x} cy="71" r="9" fill="#171412" /><circle cx={x} cy="71" r="3.5" fill="var(--color-text-subtle)" /></>)}
+    </>
+  )}
+
+  {native && [[180, 34], [330, 24], [455, 38], [600, 28], [720, 40]].map(([x, y], i) => (
+    <ellipse class="drift" style={`--d:${1.4 + i * 0.5}s`} cx={x} cy={y} rx="2.6" ry="1.2" fill="var(--color-light-gray)" />
+  ))}
+</svg>
+
+<style define:vars={{ drive: `${DRIVE}s` }}>
+  .scene { display: block; width: 100%; height: 100%; --lead: 0s; }
+  .drive { transform: translateX(400px); }
+  .spray, .drift { opacity: 0; }
+  .sprout, .wheel, .sun, .bounce, .sway { transform-box: fill-box; transform-origin: 50% 100%; }
+  .wheel { transform-origin: 50% 50%; }
+
+  :global(.motion) .sprout { transform: scaleY(0); animation: sprout 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--d) + var(--lead)) both; }
+  :global(.motion) .sway { animation: sway var(--s) ease-in-out var(--o) infinite alternate; }
+  :global(.motion) .sun { animation: sun-up 2.4s var(--ease-out) both; }
+  :global(.motion) .drive { animation: drive var(--drive) linear var(--lead) both; }
+  :global(.motion) .wheel { animation: wheel 1.3s linear infinite; }
+  :global(.motion) .bounce { animation: bounce 0.5s ease-in-out infinite alternate; }
+  :global(.motion) .scene-hydro .bounce { animation-iteration-count: 9; }
+  :global(.motion) .spray { animation: spray-on 4.4s ease 0.5s both; }
+  :global(.motion) .spray path { stroke-dasharray: 5 9; animation: flow 0.7s linear infinite; }
+  :global(.motion) .drift { animation: drift 5s ease-in-out var(--d) both; }
+  /* Phones only see the middle of the scene: start with the machine nearly in view */
+  @media (width < 640px) { .scene { --lead: -1.5s; } .scene-hydro, .scene-native { --lead: 0s; } }
+
+  @keyframes sprout { from { transform: scaleY(0); } to { transform: none; } }
+  @keyframes sway { from { transform: skewX(-1.6deg); } to { transform: skewX(1.6deg); } }
+  @keyframes sun-up { from { transform: translateY(40px); opacity: 0; } }
+  @keyframes drive { from { transform: translateX(-175px); } to { transform: translateX(1035px); } }
+  @keyframes wheel { to { transform: rotate(360deg); } }
+  @keyframes bounce { from { transform: none; } to { transform: translateY(-0.8px); } }
+  @keyframes spray-on { 0%, 100% { opacity: 0; } 12%, 85% { opacity: 0.85; } }
+  @keyframes flow { to { stroke-dashoffset: -14; } }
+  @keyframes drift { 0% { opacity: 0; transform: translate(-30px, -8px); } 30% { opacity: 0.8; } 100% { opacity: 0; transform: translate(70px, 30px); } }
+</style>

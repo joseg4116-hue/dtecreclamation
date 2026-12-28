@@ -1,0 +1,68 @@
+---
+// Pop-ups for the three seeding methods on /seeding-101 (Jose 12-27: pop-ups, not pages).
+// Copy: src/data/methodPages.ts. Slope, equipment, cost and "best for" come from the Seeding 101 table so they always match.
+import Popup from "./Popup.astro";
+import Rich from "./Rich.astro";
+import { methods, table } from "../../data/seeding101";
+import { methodPages, labels, type MethodKey } from "../../data/methodPages";
+
+interface Props { method: MethodKey }
+const { method } = Astro.props;
+const p = methodPages[method];
+const card = methods.cards[p.index];
+const row = table.rows[p.index];
+const facts = [
+  { k: labels.best, v: card.best.charAt(0).toUpperCase() + card.best.slice(1) },
+  { k: labels.slope, v: row.slope },
+  { k: labels.access, v: row.access },
+  { k: labels.cost, v: row.cost },
+];
+const link = "font-semibold text-text-dark underline decoration-yellow decoration-2 underline-offset-4 hover:no-underline";
+---
+
+<Popup id={p.id} title={p.title} eyebrow={p.eyebrow} scene={method}>
+  <p class="text-[17px] text-text-dark">{p.sub}</p>
+
+  <dl class="divide-y divide-border border-y border-border">
+    {facts.map((f) => (
+      <div class="grid gap-x-4 py-2.5 sm:grid-cols-[8.5rem_1fr]">
+        <dt class="font-semibold text-text-dark">{f.k}</dt>
+        <dd>{f.v}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <section>
+    <h3 class="title-card">{labels.how}</h3>
+    <ol class="mt-3 grid gap-3 sm:grid-cols-2">
+      {p.steps.map((s, i) => (
+        <li class="flex gap-4 bg-light-gray p-4">
+          <span class="font-heading text-[26px] leading-none font-bold text-text-head" aria-hidden="true">{i + 1}</span>
+          <div><p class="font-semibold text-text-dark">{s.title}</p><p class="mt-0.5"><Rich text={s.body} /></p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section>
+    <h3 class="title-card">{labels.know}</h3>
+    <ul class="mt-2 list-disc space-y-2 pl-5 marker:text-text-head">{p.know.map((k) => <li><Rich text={k} /></li>)}</ul>
+    <p class="mt-3 text-[13px]">
+      {labels.sources}{" "}
+      {p.sources.map((s, i) => <>{i > 0 && " · "}<a href={s.href} target="_blank" rel="noopener" class={link}>{s.label}</a></>)}
+    </p>
+  </section>
+
+  <section class="border-l-[3px] border-yellow pl-4">
+    <h3 class="title-card">{labels.ready}</h3>
+    <ul class="mt-2 list-disc space-y-1 pl-5 marker:text-text-head">{p.ready.map((k) => <li><Rich text={k} /></li>)}</ul>
+  </section>
+
+  <div class="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-[13px]">
+      <span class="font-semibold text-text-dark">{labels.other}</span>{" "}
+      {Object.values(methodPages).filter((o) => o.id !== p.id).map((o, i) => <>{i > 0 && " · "}<a href={`#${o.id}`} class={link}>{o.name}</a></>)}
+    </p>
+    <a href="#quote" data-close class="btn-accent shrink-0 self-start">{labels.cta}</a>
+  </div>
+</Popup>

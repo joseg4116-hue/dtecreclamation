@@ -6,6 +6,7 @@ import VideoSlot from "../components/shared/VideoSlot.astro";
 import PhotoSlot from "../components/shared/PhotoSlot.astro";
 import ComparisonTable from "../components/shared/ComparisonTable.astro";
 import GrowthTimeline from "../components/shared/GrowthTimeline.astro";
+import MethodPopup from "../components/shared/MethodPopup.astro";
 import Rich from "../components/shared/Rich.astro";
 import QuoteCta from "../components/shared/QuoteCta.astro";
 import GrassDivider from "../components/shared/GrassDivider.astro";
@@ -122,6 +123,10 @@ const seasons = [
       </div>
     </div>
   </section>
+
+  <MethodPopup method="drill" />
+  <MethodPopup method="skidSteer" />
+  <MethodPopup method="hydro" />
 
   <GrassDivider bg="bg-white" />
   <QuoteCta title={cta} strong={null} />

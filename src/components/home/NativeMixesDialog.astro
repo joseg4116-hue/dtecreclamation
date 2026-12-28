@@ -1,21 +1,13 @@
 ---
 // Pop-up: "Native mixes & agency specs" (Jose 12-27). Copy lives in src/data/nativeMixes.ts.
-// Opens from any [data-open-native-mixes] button, or from a link to /#native-mixes (footer).
+// Opens from the home page button, or from a link to /#native-mixes (footer).
+import Popup from "../shared/Popup.astro";
 import ComparisonTable from "../shared/ComparisonTable.astro";
 import Rich from "../shared/Rich.astro";
 import { nativeMixes as n } from "../../data/nativeMixes";
 ---
 
-<dialog
-  id="native-mixes-dialog"
-  aria-labelledby="native-mixes-title"
-  class="m-auto max-h-[88dvh] w-[min(860px,calc(100vw-2rem))] overflow-y-auto overscroll-contain border-t-[5px] border-yellow bg-white p-0 text-text-muted backdrop:bg-charcoal/75"
->
-  <div class="sticky top-0 z-10 flex items-start justify-between gap-4 bg-charcoal px-5 py-4 sm:px-8">
-    <h2 id="native-mixes-title" class="title-display text-[22px] leading-tight text-white sm:text-[28px]">{n.title}</h2>
-    <button type="button" data-close aria-label="Close" class="h-10 w-10 shrink-0 text-[28px] leading-none text-white hover:text-yellow focus-visible:outline-2 focus-visible:outline-yellow">×</button>
-  </div>
-  <div class="space-y-6 px-5 py-6 text-[15px] sm:px-8 sm:py-8">
+<Popup id="native-mixes" title={n.title} scene="native">
     <p class="text-[17px] text-text-dark"><Rich text={n.intro} /></p>
     {
       n.sections.map((s) => (
@@ -43,27 +35,4 @@ import { nativeMixes as n } from "../../data/nativeMixes";
       <p class="font-semibold text-text-dark">{n.closing}</p>
       <a href="#quote" data-close class="btn-accent shrink-0 self-start">{n.cta}</a>
     </div>
-  </div>
-</dialog>
-
-<script>
-  const dialog = document.getElementById("native-mixes-dialog") as HTMLDialogElement;
-  const HASH = "#native-mixes";
-  const open = () => {
-    if (dialog.open) return;
-    dialog.showModal();
-    dialog.scrollTop = 0;
-    document.documentElement.style.overflow = "hidden";
-  };
-  dialog.addEventListener("close", () => {
-    document.documentElement.style.overflow = "";
-    // Drop the hash so the footer link can open the pop-up again.
-    if (location.hash === HASH) history.replaceState(null, "", location.pathname + location.search);
-  });
-  document.querySelectorAll("[data-open-native-mixes]").forEach((b) => b.addEventListener("click", open));
-  dialog.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); }); // click outside
-  const fromHash = () => { if (location.hash === HASH) open(); else if (dialog.open) dialog.close(); }; // Back closes it
-  window.addEventListener("hashchange", fromHash);
-  fromHash();
-</script>
+</Popup>
