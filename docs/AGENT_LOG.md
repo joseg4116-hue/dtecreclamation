@@ -35,6 +35,7 @@ don't hand out preview URLs.
 - [Claude Code] Phase A home page — `main` — draft shared 2026-11-27, **waiting for team feedback**
 
 ## Done
+- [Codex + Grok] Final check of the 12-27 edits. Fixed by Claude Code: too-fast submits no longer get a fake success, no-JavaScript note on the form, browser Back closes the pop-up. Open for Jose: home 'at our cost' has no 48-hour limit; 'a season or two' vs '1–3 growing seasons' (2026-12-27)
 - [Codex] Native mixes research, `docs/codex/native-mixes.md`; checked and edited by Claude Code into `src/data/nativeMixes.ts` (2026-12-27)
 - [Claude Code] Jose's 12-27 edits: hero "Seeded, stabilized and inspector approved."; "Open permits cost you money."; drone mention removed; check-ins on request; weather repairs quoted separately; 70% and 1-3 seasons confirmed; Crossland + Lennar logos; "Ready to grow?"; job links and Join Us removed; site visit free; "The planting is where we're not."; native mixes pop-up replaces the /native-mixes page. "What the Inspectors Say" is hidden until Pedro confirms a real quote (`testimonials.quotes` in `about.ts`) (2026-12-27)
 - [Claude Code] Home proof points (30 years…, rate & coverage…): original plain look kept (Jose did not like white cards); on mouse-over each one jumps forward bigger and turns yellow (PROOF POINTS in `global.css`) (2026-12-14)

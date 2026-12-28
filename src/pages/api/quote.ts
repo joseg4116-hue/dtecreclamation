@@ -38,9 +38,11 @@ export const POST: APIRoute = async ({ request }) => {
     return done(503, { ok: false, error: "Quote email is not configured yet." });
   }
 
-  // Honeypot + "filled in faster than a human could" check. Bots get a fake success.
+  // Honeypot: bots get a fake success. "Too fast for a human" gets a visible error instead, so a real
+  // person with browser autofill is told to call or can send again, never silently dropped.
+  if (data.botcheck) return done(200, { ok: true });
   const elapsed = Number(data.elapsedMs ?? 0);
-  if (data.botcheck || (elapsed > 0 && elapsed < 2500)) return done(200, { ok: true });
+  if (elapsed > 0 && elapsed < 2500) return done(429, { ok: false, error: "Please try again." });
 
   const field = (k: keyof typeof MAX) => String(data[k] ?? "").trim().slice(0, MAX[k]);
   const name = field("name");

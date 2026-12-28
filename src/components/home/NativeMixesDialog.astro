@@ -63,7 +63,7 @@ import { nativeMixes as n } from "../../data/nativeMixes";
   document.querySelectorAll("[data-open-native-mixes]").forEach((b) => b.addEventListener("click", open));
   dialog.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); }); // click outside
-  const fromHash = () => { if (location.hash === HASH) open(); };
+  const fromHash = () => { if (location.hash === HASH) open(); else if (dialog.open) dialog.close(); }; // Back closes it
   window.addEventListener("hashchange", fromHash);
   fromHash();
 </script>

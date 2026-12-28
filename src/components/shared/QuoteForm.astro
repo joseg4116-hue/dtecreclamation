@@ -43,6 +43,7 @@ const input =
     <span class="mt-1 block text-xs font-normal text-text-muted">{f.uploadHint}</span>
   </label>
   <button type="submit" class="btn-dark w-full py-3.5 text-[15px]">{f.submit}</button>
+  <noscript><p class="text-sm">This form works best with JavaScript on. If it is off, please email your request and plan sheet to <a class="underline" href={`mailto:${site.email}`}>{site.email}</a> or call {site.phone}.</p></noscript>
   <p id="quote-status" class="text-sm" role="status" aria-live="polite"></p>
 </form>
 
