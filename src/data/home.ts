@@ -49,7 +49,7 @@ export const guarantee = {
     { n: "04", title: "Right acres", body: "You're billed for measured acreage, not a guess." },
   ],
   packet:
-    "Every job ends with a **Closeout Proof Packet**: seed tags, rate log, coverage photos and an acreage map. If anything doesn't match spec, we fix it at our cost.",
+    "Every job ends with a **Closeout Proof Packet**: seed tags, rate log, coverage photos and an acreage map. If anything doesn't match spec, let us know within 48 hours of our demobilization and we'll fix it at our cost.",
   packetCta: { label: "See a sample packet", href: "/guarantee#packet" },
 };
 
@@ -90,7 +90,7 @@ export const finish = {
     label: "▶ VIDEO: Pedro on site — “What ‘established’ looks like (and what it doesn't)” · 60–90 sec, captioned",
     slot: "pedro-established",
   },
-  lead: "Seed goes down in a day. Roots take a season or two. We're a call away until the inspector signs off.",
+  lead: "Seed goes down in a day. Roots take 1–3 growing seasons. We're a call away until the inspector signs off.",
   body: "Your permit closes when vegetation is established — not when seed goes down. Natives are slow; a good stand can take 1–3 growing seasons. Here's how we get you there:",
   steps: [
     "Seed and mulch to spec (with proof packet)",
